@@ -2,7 +2,7 @@
 
 ## 2026-12-12 (noite) — dados-github no emulador
 - Feito: #1 fechada (dados.json na main do vault, 9dca463). App rodado no emulador Medium Phone API 37 com token real: "Conecte o Apollo" sem token; Visão geral com "Lançamentos até 10/12/2026"; segunda atualização mostra "Nada mudou"; em modo avião abre a cópia salva. O aviso offline mostrava o erro cru do Android em inglês; agora `mensagemDeErro` (data/Erros.kt) traduz para "Sem internet." etc., com ErrosTest.
-- Estado: dados-github ainda passes:false: falta ver 401/403/404 na tela (testar token errado apaga o token salvo, então fica para o Evilis).
+- Estado: dados-github ainda passes:false: falta ver no emulador a frase nova em modo avião ("Sem internet. Mostrando a última cópia salva.") e 401/403/404 na tela (testar token errado apaga o token salvo, então fica para o Evilis).
 - Próximo: Evilis testa token errado; depois marcar dados-github e seguir para #3 (Visão geral bate com o dashboard.html).
 
 ## 2026-12-12 — repositório, CI e issues
