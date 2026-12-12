@@ -7,6 +7,7 @@ import com.evilis.apollo.data.ApolloRepository
 import com.evilis.apollo.data.ConfigGithub
 import com.evilis.apollo.data.Dados
 import com.evilis.apollo.data.carregarConfigGithub
+import com.evilis.apollo.data.mensagemDeErro
 import com.evilis.apollo.data.salvarConfigGithub
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,7 +53,7 @@ class ApolloViewModel(app: Application) : AndroidViewModel(app) {
                 throw e
             } catch (e: Exception) {
                 val offline = if (_estado.value.dados != null) " Mostrando a última cópia salva." else ""
-                _estado.update { it.copy(mensagem = (e.message ?: "Não foi possível atualizar.") + offline) }
+                _estado.update { it.copy(mensagem = mensagemDeErro(e) + offline) }
             } finally {
                 _estado.update { it.copy(carregando = false) }
             }

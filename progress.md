@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-12 (noite) — dados-github no emulador
+- Feito: #1 fechada (dados.json na main do vault, 9dca463). App rodado no emulador Medium Phone API 37 com token real: "Conecte o Apollo" sem token; Visão geral com "Lançamentos até 10/12/2026"; segunda atualização mostra "Nada mudou"; em modo avião abre a cópia salva. O aviso offline mostrava o erro cru do Android em inglês; agora `mensagemDeErro` (data/Erros.kt) traduz para "Sem internet." etc., com ErrosTest.
+- Estado: dados-github ainda passes:false: falta ver 401/403/404 na tela (testar token errado apaga o token salvo, então fica para o Evilis).
+- Próximo: Evilis testa token errado; depois marcar dados-github e seguir para #3 (Visão geral bate com o dashboard.html).
+
 ## 2026-12-12 — repositório, CI e issues
 - Feito: repositório privado EvilisGlenio/apollo-android criado e main publicada; pasta do PC ligada ao git e aberta no Android Studio. Primeiro run do GitHub Actions na main passou (bash init.sh: compila com o AGP e roda os testes), então `ci` ficou passes:true. Tasks viraram as issues #1 a #11 (milestones "v1 — MVP" e "v2") no Project "Apollo Android" (https://github.com/users/EvilisGlenio/projects/3); o campo `issue` do features.json aponta para #2 a #11 (a #1 é a tarefa do vault, sem item no features.json; `dados-parser` e `ci` não têm issue). Esta mudança foi na branch chore/vincular-issues, sem issue, a pedido do Evilis.
 - Estado: app compila no CI; `bash init.sh` ainda não foi rodado no PC. O CI só dispara em push na main e em PR, não em push de outras branches. A #1 (merge do dados.json no vault do Apollo) bloqueia a #2 e o teste de ponta a ponta das telas.
