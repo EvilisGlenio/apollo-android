@@ -1,0 +1,95 @@
+package com.evilis.apollo.data
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.jsonPrimitive
+
+/**
+ * Espelho do dados.json que o dashboard.py grava no vault do Apollo.
+ * Campos que o app ainda não usa (plano, futuro, arca) ficam de fora;
+ * o Json ignora chaves desconhecidas.
+ */
+@Serializable
+data class Dados(
+    val versao: Int = 0,
+    val gerado: String = "",
+    val ultimo_lancamento: String = "",
+    val conferencia: String = "",
+    val resumo: List<ResumoMes> = emptyList(),
+    /** categoria -> [teto até mar/2027, teto a partir de abr/2027] */
+    val tetos: Map<String, List<Double>> = emptyMap(),
+    val saldos: List<Saldo> = emptyList(),
+    val tarefas: List<Tarefa> = emptyList(),
+    val receber: List<String> = emptyList(),
+    val metas: List<Meta> = emptyList(),
+    /** Linhas da tabela "Dívidas atrasadas" do Finanças.md: cabeçalho -> célula. */
+    val dividas: List<Map<String, String>> = emptyList(),
+    /** Linhas da tabela do Gastos planejados.md. */
+    val planejados: List<Map<String, String>> = emptyList(),
+    /** [data, conta, valor, tipo, categoria, descricao] */
+    val lanc: List<JsonArray> = emptyList(),
+) {
+    val lancamentos: List<Lancamento> by lazy {
+        lanc.mapNotNull { l ->
+            if (l.size < 6) return@mapNotNull null
+            Lancamento(
+                data = l[0].jsonPrimitive.content,
+                conta = l[1].jsonPrimitive.content,
+                valor = l[2].jsonPrimitive.doubleOrNull ?: 0.0,
+                tipo = l[3].jsonPrimitive.content,
+                categoria = l[4].jsonPrimitive.content,
+                descricao = l[5].jsonPrimitive.content,
+            )
+        }
+    }
+
+    companion object {
+        val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
+        fun ler(texto: String): Dados = json.decodeFromString(serializer(), texto)
+    }
+}
+
+@Serializable
+data class ResumoMes(
+    val mes: String,
+    val renda: Double = 0.0,
+    val consumo: Double = 0.0,
+    val cat: Map<String, Double> = emptyMap(),
+    val n: Int = 0,
+)
+
+@Serializable
+data class Saldo(
+    val conta: String,
+    val saldo: Double? = null,
+    val texto: String = "",
+    val obs: String = "",
+)
+
+@Serializable
+data class Tarefa(val feita: Boolean = false, val texto: String = "")
+
+@Serializable
+data class Meta(
+    val nome: String,
+    val status: String = "",
+    val alvo: Double? = null,
+    val atual: Double = 0.0,
+    val prazo: String = "",
+    val concluido: String = "",
+    val ordem: Double = 99.0,
+) {
+    val concluida: Boolean get() = status.contains("conclu", ignoreCase = true) || concluido.isNotBlank()
+    val progresso: Float get() = alvo?.takeIf { it > 0 }?.let { (atual / it).coerceIn(0.0, 1.0).toFloat() } ?: 0f
+}
+
+data class Lancamento(
+    val data: String,
+    val conta: String,
+    val valor: Double,
+    val tipo: String,
+    val categoria: String,
+    val descricao: String,
+)
