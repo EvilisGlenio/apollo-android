@@ -11,7 +11,7 @@
         "segunda atualização sem mudanças mostra 'Nada mudou desde a última atualização.'",
         "em modo avião, o app abre a última cópia e avisa que está mostrando a cópia salva"
       ],
-      "issue": null,
+      "issue": 2,
       "passes": false
     },
     {
@@ -32,7 +32,7 @@
         "dinheiro nas contas, renda, consumo e meta/dívida batem com o dashboard.html gerado no mesmo momento",
         "o gráfico mostra os últimos 6 meses com renda e a sobra de cada um"
       ],
-      "issue": null,
+      "issue": 3,
       "passes": false
     },
     {
@@ -43,7 +43,7 @@
         "no mês atual, categorias, gastos e tetos batem com a aba Orçamento do painel",
         "a partir de abr/2027 usa o segundo teto do Orçamento.md"
       ],
-      "issue": null,
+      "issue": 4,
       "passes": false
     },
     {
@@ -53,7 +53,7 @@
       "passos": [
         "ordem e percentuais iguais à aba Metas do painel"
       ],
-      "issue": null,
+      "issue": 5,
       "passes": false
     },
     {
@@ -63,7 +63,7 @@
       "passos": [
         "buscar 'mercado' com dez/26 mostra só esses lançamentos e a soma certa"
       ],
-      "issue": null,
+      "issue": 6,
       "passes": false
     },
     {
@@ -73,7 +73,7 @@
       "passos": [
         "./gradlew connectedDebugAndroidTest passa no emulador"
       ],
-      "issue": null,
+      "issue": 7,
       "passes": false
     },
     {
@@ -84,7 +84,7 @@
         "o workflow fica verde num push de teste"
       ],
       "issue": null,
-      "passes": false
+      "passes": true
     },
     {
       "id": "planos",
@@ -93,7 +93,7 @@
       "passos": [
         "valores iguais à aba Planos do painel"
       ],
-      "issue": null,
+      "issue": 8,
       "passes": false
     },
     {
@@ -103,7 +103,7 @@
       "passos": [
         "gráfico e totais batem com a aba Futuro do painel"
       ],
-      "issue": null,
+      "issue": 9,
       "passes": false
     },
     {
@@ -113,7 +113,7 @@
       "passos": [
         "mesmas linhas da tabela do Gastos planejados.md"
       ],
-      "issue": null,
+      "issue": 10,
       "passes": false
     },
     {
@@ -123,7 +123,7 @@
       "passos": [
         "o ícone novo aparece no aparelho"
       ],
-      "issue": null,
+      "issue": 11,
       "passes": false
     }
   ]
