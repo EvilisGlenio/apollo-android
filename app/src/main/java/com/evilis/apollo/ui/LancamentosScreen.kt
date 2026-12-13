@@ -31,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.evilis.apollo.data.Dados
 import com.evilis.apollo.data.FiltroLanc
+import com.evilis.apollo.data.TIPOS_CONSUMO
 import com.evilis.apollo.data.brl
 import com.evilis.apollo.data.diaMes
 import com.evilis.apollo.data.filtrarLancamentos
@@ -43,8 +44,8 @@ import com.evilis.apollo.ui.theme.Bom
 @Composable
 fun LancamentosScreen(dados: Dados, padding: PaddingValues) {
     var busca by rememberSaveable { mutableStateOf("") }
-    // Como o painel, abre no mês do último lançamento.
-    var mes by rememberSaveable { mutableStateOf(dados.ultimo_lancamento.take(7)) }
+    // Como o painel, abre no mês do último lançamento (e volta para ele quando chegam dados de um mês novo).
+    var mes by rememberSaveable(dados.ultimo_lancamento) { mutableStateOf(dados.ultimo_lancamento.take(7)) }
     var conta by rememberSaveable { mutableStateOf("") }
     var tipo by rememberSaveable { mutableStateOf("") }
     var categoria by rememberSaveable { mutableStateOf("") }
@@ -72,9 +73,13 @@ fun LancamentosScreen(dados: Dados, padding: PaddingValues) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Seletor("Todos os meses", mes, meses, ::nomeMes) { mes = it }
-                FilterChip(selected = soConsumo, onClick = { soConsumo = !soConsumo }, label = { Text("Só consumo") })
+                FilterChip(
+                    selected = soConsumo,
+                    onClick = { soConsumo = !soConsumo; if (soConsumo && tipo.isNotEmpty() && tipo !in TIPOS_CONSUMO) tipo = "" },
+                    label = { Text("Só consumo") },
+                )
                 Seletor("Todas as contas", conta, contas) { conta = it }
-                Seletor("Todos os tipos", tipo, tipos) { tipo = it }
+                Seletor("Todos os tipos", tipo, tipos) { tipo = it; if (it.isNotEmpty() && it !in TIPOS_CONSUMO) soConsumo = false }
                 Seletor("Todas as categorias", categoria, categorias) { categoria = it }
             }
         }
