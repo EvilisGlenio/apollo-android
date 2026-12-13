@@ -94,7 +94,7 @@
         "valores iguais à aba Planos do painel"
       ],
       "issue": 8,
-      "passes": false
+      "passes": true
     },
     {
       "id": "futuro",

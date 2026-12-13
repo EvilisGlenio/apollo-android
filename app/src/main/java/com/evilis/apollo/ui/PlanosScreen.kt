@@ -70,7 +70,7 @@ fun PlanosScreen(dados: Dados, padding: PaddingValues, hoje: Int = indiceDe(Loca
                             EstadoPasso.Agora -> "●" to MaterialTheme.colorScheme.primary
                             EstadoPasso.Depois -> "○" to fraco
                         }
-                        Text(marca, color = cor, fontWeight = FontWeight.Bold)
+                        Text(marca, Modifier.width(18.dp), color = cor, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                         Column(Modifier.weight(1f)) {
                             Text(s.nome, fontWeight = if (s.estado == EstadoPasso.Agora) FontWeight.Bold else FontWeight.SemiBold)
                             if (s.quando.isNotBlank()) Text(s.quando, style = MaterialTheme.typography.bodySmall, color = fraco)
