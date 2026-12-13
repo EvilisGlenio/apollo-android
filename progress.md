@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-13 — Ícone (#11)
+- Feito: ícone adaptativo próprio no lugar do robô do template: fundo azul da marca (#1240E0) e, em branco, o sol (Apolo) com três barras subindo. Tudo dentro da zona segura de 66dp. O mesmo desenho serve de ícone monocromático (ícones tematizados do Android 13+). Nome no launcher continua "Apollo".
+- Estado: conferência no aparelho pendente.
+- Próximo: conferir no emulador (launcher claro, escuro e com ícones tematizados).
+
 ## 2026-12-13 — Planos (#8), parte 2: tela
 - Feito: aba Planos no item Mais: passos (✓ feito, ● agora, ○ depois), números do plano, gráfico de reserva e carteira em Canvas com a linha tracejada do 1º marco, "E se a gente cortar mais?" e carteira ARCA. Teste de UI com hoje = dez/2026.
 - Estado: PRs 20 (parte 1) e 21 (parte 2, empilhado), CI verde. Conferido no emulador contra a aba Planos do painel: 8 passos, 5 números, subtítulo, gráfico (reserva até mar/2027, carteira cruzando o 1º marco), 5 linhas de cortes com a nota e as 4 fatias ARCA batem; 7 testes de UI passando. Símbolo dos passos com largura fixa (o ✓ desalinhava o texto). planos passes:true.
