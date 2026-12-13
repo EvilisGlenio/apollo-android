@@ -2,8 +2,8 @@
 
 ## 2026-12-13 — Ícone (#11)
 - Feito: ícone adaptativo próprio no lugar do robô do template: fundo azul da marca (#1240E0) e, em branco, o sol (Apolo) com três barras subindo. Tudo dentro da zona segura de 66dp. O mesmo desenho serve de ícone monocromático (ícones tematizados do Android 13+). Nome no launcher continua "Apollo".
-- Estado: conferência no aparelho pendente.
-- Próximo: conferir no emulador (launcher claro, escuro e com ícones tematizados).
+- Estado: PR 24. Conferido no emulador (API 37, máscara redonda): claro e escuro sem corte nem borrão, nome "Apollo" inteiro; tematizado ("Minimal", só na tela inicial) legível, desenho menor. O desenho estava ~1dp à esquerda do centro: deslocado 1dp para a direita. icone passes:true. Com isso a v2 (#8–#11) está completa.
+- Próximo: pendências do Evilis (#2 teste de token errado, #6 rolagem no celular real).
 
 ## 2026-12-13 — Futuro (#9), parte 2: tela
 - Feito: aba Futuro no item Mais, só leitura: chamada (verde se o dinheiro dura, vermelho se acaba), gráfico em Canvas com patrimônio, investido e caminho ideal tracejado, linha da aposentadoria, marcadores dos projetos ligados e as vistas 10 anos / 20 anos / Até aposentar / Tudo; valores do Futuro.md; projetos por prioridade com "Cabe"/"Falta" e "desligado". Teste de UI com hoje = dez/2026.
