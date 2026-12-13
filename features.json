@@ -74,7 +74,7 @@
         "./gradlew connectedDebugAndroidTest passa no emulador"
       ],
       "issue": 7,
-      "passes": false
+      "passes": true
     },
     {
       "id": "ci",
