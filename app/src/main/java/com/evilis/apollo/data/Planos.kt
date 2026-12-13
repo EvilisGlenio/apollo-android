@@ -5,6 +5,7 @@ import kotlin.math.min
 
 // Aba Planos: porte do JS "nosso plano (concreto)" do dashboard.py (simCarteira, quando, reservaEm, drawPlano).
 // Meses viram um índice único: ano * 12 + (mês - 1), como o mi() do painel.
+// Data fora do formato AAAA-MM vira "—" (o painel mostraria "undefined/…"): divergência proposital.
 
 private val MESES_CURTOS = listOf("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
 
@@ -20,7 +21,7 @@ fun nomeIndice(i: Int): String = MESES_CURTOS[i % 12] + "/" + i / 12
 /** Índice do mês de uma data. */
 fun indiceDe(hoje: java.time.LocalDate): Int = hoje.year * 12 + hoje.monthValue - 1
 
-/** 27 -> "2 anos e 3 meses" (painel: anos). */
+/** 27 -> "2 anos e 3 meses" (painel: anos). Negativo vira "agora" (o painel escreveria "-1 ano e -5 mês"). */
 fun anos(meses: Int): String {
     val a = meses / 12
     val m = meses % 12
@@ -81,7 +82,7 @@ fun Dados.passosDoPlano(hoje: Int): List<Passo> {
         out += Passo(
             "Dívidas atrasadas quitadas",
             if (ok) "feito em " + diaMes(dt.orEmpty()) else "em andamento",
-            if (ok) "Pago ${brl0(pago)} · nome limpo" else "",
+            if (ok) "Pago ${brl0(pago)} · nome limpo" else null,
             if (ok) EstadoPasso.Feito else EstadoPasso.Agora,
         )
     }
@@ -126,7 +127,7 @@ fun Plano.numeros(hoje: Int): List<Numero> {
         Numero("13º na carteira", brl0(decimo), "todo dezembro"),
     ) + marcosValidos.take(3).map { x ->
         val q = sim.quando(x.valor)
-        Numero(x.nome.replace("Primeiros ", ""), q?.let { nomeIndice(it) } ?: "—", q?.let { "daqui a " + anos(it - hoje) } ?: "")
+        Numero(x.nome.replaceFirst("Primeiros ", ""), q?.let { nomeIndice(it) } ?: "—", q?.let { "daqui a " + anos(it - hoje) } ?: "")
     }
 }
 
@@ -177,7 +178,8 @@ fun Plano.cortes(hoje: Int): List<Corte> {
 /** Painel: #pc-nota. */
 fun Plano.notaCortes(hoje: Int): String {
     val alvo1 = marcosValidos.firstOrNull()?.valor ?: 10000.0
-    val q1 = simular(hoje).quando(alvo1) ?: (simular(hoje).ini + 60)
+    val sim = simular(hoje)
+    val q1 = sim.quando(alvo1) ?: (sim.ini + 60)
     val q100 = simular(hoje, 100.0).quando(alvo1) ?: return ""
     return "Cortar R$ 100 por mês (um delivery por semana, mais ou menos) adianta a meta em ${anos(q1 - q100)}."
 }

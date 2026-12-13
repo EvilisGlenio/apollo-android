@@ -5,8 +5,8 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 /**
- * Valores esperados tirados do JS do painel ("nosso plano"), rodado em node com o plano do fixture
- * e hoje = dez/2026.
+ * Simulação, marcos, cortes e séries: valores tirados do JS do painel ("nosso plano") rodado em node
+ * com o plano do fixture e hoje = dez/2026. Textos dos passos: conferidos contra o mesmo JS lido à mão.
  */
 class PlanosTest {
     private val dados = Dados.ler(javaClass.classLoader!!.getResource("dados-exemplo.json")!!.readText(Charsets.UTF_8))
@@ -55,6 +55,36 @@ class PlanosTest {
         assertEquals("abr/2027", passos[3].quando)
         assertEquals("Carteira ARCA, começando com ~R$ 1.000", semNbsp(passos[3].detalhe))
         assertEquals("previsão: jul/2034", passos[5].quando)
+    }
+
+    @Test fun estados_dos_passos() {
+        fun meta(nome: String, status: String, alvo: Double = 1000.0, concluido: String = "", prazo: String = "") =
+            dados.metas.first().copy(nome = nome, status = status, alvo = alvo, atual = 0.0, concluido = concluido, prazo = prazo)
+        val emAndamento = dados.copy(metas = listOf(meta("Quitar cartão", "em andamento"), meta("Reserva de 1 mês", "", 2500.0, prazo = "2027-01")))
+        val a = emAndamento.passosDoPlano(hoje)
+        assertEquals("em andamento", a[0].quando)
+        assertNull(a[0].detalhe)
+        assertEquals(EstadoPasso.Agora, a[0].estado)
+        assertEquals("Reserva de 1 mês (R$ 2.500)", semNbsp(a[1].nome))
+        assertEquals("meta: jan/2027", a[1].quando)
+        assertEquals("Gastos essenciais de um mês \"basição\"", a[1].detalhe)
+        assertEquals(EstadoPasso.Agora, a[1].estado) // a dívida não conta para o "agora" das reservas
+        assertEquals(EstadoPasso.Depois, a[2].estado)
+        val feitas = dados.copy(metas = listOf(meta("Reserva R$ 1.000", "concluído", concluido = "2026-11-02"), meta("Reserva de 1 mês", "concluído", 2500.0, "2026-12-10")))
+        val b = feitas.passosDoPlano(hoje)
+        assertEquals(listOf("feito em 02/11", "feito em 10/12"), b.take(2).map { it.quando })
+        assertEquals(EstadoPasso.Agora, b[2].estado)
+        // Marco que nunca chega: "—".
+        val longe = dados.copy(plano = p.copy(marcos = listOf(Marco("Um bilhão", 1e9))))
+        assertEquals("—", longe.passosDoPlano(hoje).last().quando)
+        assertEquals("—", longe.plano.numeros(hoje).last().valor)
+    }
+
+    @Test fun plano_incompleto_no_json() {
+        val d = Dados.ler("""{"plano": {"marcos": [{"nome": "X", "valor": null}]}, "arca": [{"grupo": "Y"}]}""")
+        assertEquals(0.0, d.plano.reserva, 0.0)
+        assertEquals(emptyList<Marco>(), d.plano.marcosValidos)
+        assertEquals(emptyList<FatiaArca>(), d.fatiasArca())
     }
 
     @Test fun numeros_grafico_e_cortes() {
