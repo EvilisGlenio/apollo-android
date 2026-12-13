@@ -203,6 +203,16 @@ class DadosTest {
         assertEquals("0 lançamentos · entradas R$ 0,00 · saídas R$ 0,00 (todos os tipos)", semNbsp(resumoLancamentos(emptyList())))
     }
 
+    @Test fun gastos_planejados() {
+        assertEquals(listOf("Porta", "Torneira"), dados.planejados.map { it["Item"] })
+        assertTrue(planejadoFeito(dados.planejados[1]["Status"]))
+        assertFalse(planejadoFeito(null))
+        assertFalse(planejadoFeito("Feito")) // o painel testa /feito/ sem ignorar maiúsculas
+        assertEquals("R$ 80–120", valorPlanejado(dados.planejados[1]["Valor (R$)"]))
+        assertEquals("—", valorPlanejado(dados.planejados[0]["Valor (R$)"]))
+        assertEquals("—", valorPlanejado("—"))
+    }
+
     @Test fun numero_em_reais() {
         assertEquals(1234.56, numBR("R$ 1.234,56 (de R$ 5.000)")!!, 0.001)
         assertEquals(1500.0, numBR("1.500")!!, 0.001)

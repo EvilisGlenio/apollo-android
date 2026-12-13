@@ -276,3 +276,11 @@ fun resumoLancamentos(l: List<Lancamento>, soConsumo: Boolean = false): String {
         if (soConsumo) " (só consumo)" else " (todos os tipos)"
 }
 
+
+// ---- gastos planejados (painel: JS de #t-plan)
+
+/** Painel: status com "feito" ganha a pílula verde (teste com /feito/, sensível a maiúsculas). */
+fun planejadoFeito(status: String?): Boolean = status.orEmpty().contains("feito")
+
+/** "1000–1400" -> "R$ 1000–1400"; vazio ou "—" fica "—". O painel mostra o texto da coluna "Valor (R$)" como está. */
+fun valorPlanejado(v: String?): String = v?.trim()?.takeIf { it.isNotEmpty() && it != "—" }?.let { "R$ $it" } ?: "—"
