@@ -1,8 +1,8 @@
 package com.evilis.apollo.ui
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -74,7 +73,8 @@ fun FuturoScreen(dados: Dados, padding: PaddingValues, hoje: Int = indiceDe(Loca
                     "Nosso futuro",
                     "Em dinheiro de hoje: o rendimento já desconta a inflação. Os marcadores são os projetos ligados.",
                 )
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // FlowRow: os quatro chips quebram linha em vez de cortar o "Tudo" na borda.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     VistaFuturo.entries.forEach { v ->
                         FilterChip(selected = vista == v, onClick = { vista = v }, label = { Text(v.rotulo) })
                     }
