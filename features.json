@@ -104,7 +104,7 @@
         "gráfico e totais batem com a aba Futuro do painel"
       ],
       "issue": 9,
-      "passes": false
+      "passes": true
     },
     {
       "id": "planejados",

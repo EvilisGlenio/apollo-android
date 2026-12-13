@@ -5,6 +5,16 @@
 - Estado: conferência no aparelho pendente.
 - Próximo: conferir no emulador (launcher claro, escuro e com ícones tematizados).
 
+## 2026-12-13 — Futuro (#9), parte 2: tela
+- Feito: aba Futuro no item Mais, só leitura: chamada (verde se o dinheiro dura, vermelho se acaba), gráfico em Canvas com patrimônio, investido e caminho ideal tracejado, linha da aposentadoria, marcadores dos projetos ligados e as vistas 10 anos / 20 anos / Até aposentar / Tudo; valores do Futuro.md; projetos por prioridade com "Cabe"/"Falta" e "desligado". Teste de UI com hoje = dez/2026.
+- Estado: PR 23 (empilhado sobre o 22). Conferido no emulador contra a aba Futuro do painel: chamada (R$ 1.056.409, R$ 1.058/mês, acaba aos 68, faltam R$ 978/mês), gráfico de 30 a 95 anos com a linha da aposentadoria aos 65, vista 10 anos (30 a 40, sem a linha), valores do Futuro.md e as três colunas de projetos ("Falta ~R$ 2.651", "desligado") batem; 9 testes de UI passando. O chip "Tudo" ficava cortado na borda: a fileira de chips agora quebra linha (FlowRow). futuro passes:true.
+- Próximo: #11 (ícone e nome no launcher).
+
+## 2026-12-13 — Futuro (#9), parte 1: contas
+- Feito: campo futuro no Dados (perfil com os padrões do painel, alguns vindos do Planos.md, e projetos); FuturoCalc.kt porta o JS da aba Futuro (fuPadrao, fuOcorrencias, fuSim, fuNecessario, texto de #fu-call, colunas de projetos com "Cabe"/"Falta"), só leitura. FuturoTest com valores do próprio JS rodado em node sobre o fixture, que ganhou um futuro inventado (nas duas cópias).
+- Estado: a tela vem na parte 2, em outro PR.
+- Próximo: parte 2, a tela da aba Futuro no item Mais.
+
 ## 2026-12-13 — Planos (#8), parte 2: tela
 - Feito: aba Planos no item Mais: passos (✓ feito, ● agora, ○ depois), números do plano, gráfico de reserva e carteira em Canvas com a linha tracejada do 1º marco, "E se a gente cortar mais?" e carteira ARCA. Teste de UI com hoje = dez/2026.
 - Estado: PRs 20 (parte 1) e 21 (parte 2, empilhado), CI verde. Conferido no emulador contra a aba Planos do painel: 8 passos, 5 números, subtítulo, gráfico (reserva até mar/2027, carteira cruzando o 1º marco), 5 linhas de cortes com a nota e as 4 fatias ARCA batem; 7 testes de UI passando. Símbolo dos passos com largura fixa (o ✓ desalinhava o texto). planos passes:true.

@@ -57,6 +57,7 @@ import com.evilis.apollo.data.ConfigGithub
 import com.evilis.apollo.data.Dados
 import com.evilis.apollo.data.dataBR
 import com.evilis.apollo.ui.ApolloViewModel
+import com.evilis.apollo.ui.FuturoScreen
 import com.evilis.apollo.ui.LancamentosScreen
 import com.evilis.apollo.ui.MetasScreen
 import com.evilis.apollo.ui.OrcamentoScreen
@@ -107,6 +108,7 @@ private enum class Aba(val titulo: String, val simbolo: String, val principal: B
     Metas("Metas", "◎"),
     Lancamentos("Lançamentos", "≡"),
     Planos("Planos", "↗", principal = false),
+    Futuro("Futuro", "☼", principal = false),
     Planejados("Gastos planejados", "✎", principal = false),
 }
 
@@ -214,6 +216,7 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
                             Aba.Metas -> MetasScreen(dados, conteudo)
                             Aba.Lancamentos -> LancamentosScreen(dados, conteudo)
                             Aba.Planos -> PlanosScreen(dados, conteudo)
+                            Aba.Futuro -> FuturoScreen(dados, conteudo)
                             Aba.Planejados -> PlanejadosScreen(dados, conteudo)
                         }
                     }

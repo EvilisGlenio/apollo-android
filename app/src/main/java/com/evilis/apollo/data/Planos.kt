@@ -132,7 +132,7 @@ fun Plano.numeros(hoje: Int): List<Numero> {
 }
 
 /** "0.8" -> "0,8"; "1.0" -> "1" (painel: String(PLN.rend).replace('.', ',')). */
-private fun numJs(v: Double): String = (if (v == Math.floor(v)) v.toLong().toString() else v.toString()).replace('.', ',')
+internal fun numJs(v: Double): String = (if (v == Math.floor(v)) v.toLong().toString() else v.toString()).replace('.', ',')
 
 fun Plano.subtituloGrafico(): String =
     "Rendimento estimado da carteira: ${numJs(rend)}% ao mês. Valores do Planos.md e da Previsão."
