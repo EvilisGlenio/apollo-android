@@ -2,8 +2,8 @@
 
 ## 2026-12-13 — Gastos planejados (#10)
 - Feito: primeira aba da v2. Barra de baixo ganhou o item "Mais" (⋯) com as abas que não cabem; Gastos planejados é a primeira. Cada linha do Gastos planejados.md vira um cartão com prioridade, item, status (verde com "feito", como o painel), área · valor e observação, na ordem do arquivo. Fixture ganhou uma segunda linha completa (nas duas cópias). Teste de unidade e teste de UI.
-- Estado: CI e conferência no emulador pendentes.
-- Próximo: conferir no emulador contra a tabela do painel; depois #8 (Planos).
+- Estado: PR 19, CI verde. Conferido no emulador: 20 cartões na ordem do painel, cores de prioridade e "feito", menu Mais, rolagem mantida ao trocar de aba, 5 testes de UI passando. "Lançamentos" cortava na barra com 5 itens: rótulos em labelSmall. Item "~~…~~" do vault aparece riscado e sem a marcação; crases somem (o painel mostra cru). planejados passes:true.
+- Próximo: #8 (Planos).
 
 ## 2026-12-13 — Testes de UI (#7)
 - Feito: AbasTest (androidTest) abre cada aba com o dados-exemplo.json, sem rede, e confere um número calculado em cada uma (caixa, frase do mês, total do orçamento, percentual da meta, resumo e busca dos lançamentos). O fixture tem cópia em androidTest/assets; o FixtureTest garante que as duas são iguais. init.sh agora também compila os testes de UI (assembleDebugAndroidTest), então o CI pega erro de compilação neles.
