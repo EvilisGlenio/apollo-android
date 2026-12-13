@@ -50,7 +50,7 @@ fun OrcamentoScreen(dados: Dados, padding: PaddingValues) {
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Box {
                     OutlinedButton(onClick = { menu = true }) {
                         Text(if (mes.isBlank()) "Mês" else nomeMes(mes) + if (dados.mesParcial(mes)) " (em andamento)" else "")

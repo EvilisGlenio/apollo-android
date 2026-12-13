@@ -44,7 +44,7 @@
         "a partir de abr/2027 usa o segundo teto do Orçamento.md"
       ],
       "issue": 4,
-      "passes": false
+      "passes": true
     },
     {
       "id": "metas",
