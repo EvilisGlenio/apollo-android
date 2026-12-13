@@ -276,11 +276,19 @@ fun resumoLancamentos(l: List<Lancamento>, soConsumo: Boolean = false): String {
         if (soConsumo) " (só consumo)" else " (todos os tipos)"
 }
 
-
 // ---- gastos planejados (painel: JS de #t-plan)
 
 /** Painel: status com "feito" ganha a pílula verde (teste com /feito/, sensível a maiúsculas). */
 fun planejadoFeito(status: String?): Boolean = status.orEmpty().contains("feito")
 
-/** "1000–1400" -> "R$ 1000–1400"; vazio ou "—" fica "—". O painel mostra o texto da coluna "Valor (R$)" como está. */
-fun valorPlanejado(v: String?): String = v?.trim()?.takeIf { it.isNotEmpty() && it != "—" }?.let { "R$ $it" } ?: "—"
+/**
+ * O painel mostra o texto da coluna "Valor (R$)" como está, sob o título "(R$)". Aqui não há coluna,
+ * então número ganha "R$ " na frente ("1000–1400" -> "R$ 1000–1400"); texto como "?" fica como está.
+ */
+fun valorPlanejado(v: String?): String {
+    val t = v?.trim().orEmpty()
+    return if (t.firstOrNull()?.isDigit() == true) "R$ $t" else t
+}
+
+/** Painel: pílula da prioridade é vermelha em P1, amarela em P2 e neutra nas outras. */
+fun nivelPrioridade(p: String?): Int = when (p?.trim()?.uppercase()) { "P1" -> 1; "P2" -> 2; else -> 0 }

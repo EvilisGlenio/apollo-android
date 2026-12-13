@@ -14,9 +14,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.evilis.apollo.data.Dados
+import com.evilis.apollo.data.nivelPrioridade
 import com.evilis.apollo.data.planejadoFeito
 import com.evilis.apollo.data.valorPlanejado
+import com.evilis.apollo.ui.theme.Alerta
 import com.evilis.apollo.ui.theme.Bom
+import com.evilis.apollo.ui.theme.Ruim
 
 /** Aba Gastos planejados: as linhas do Gastos planejados.md, na ordem do arquivo (painel: #t-plan). */
 @Composable
@@ -35,7 +38,16 @@ fun PlanejadosScreen(dados: Dados, padding: PaddingValues) {
         items(dados.planejados) { p ->
             Cartao {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(p["Prioridade"].orEmpty(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(
+                        p["Prioridade"].orEmpty(),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = when (nivelPrioridade(p["Prioridade"])) {
+                            1 -> Ruim
+                            2 -> Alerta
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    )
                     Text(p["Item"].orEmpty(), Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
                     val status = p["Status"].orEmpty()
                     if (status.isNotBlank()) {
@@ -46,10 +58,10 @@ fun PlanejadosScreen(dados: Dados, padding: PaddingValues) {
                         )
                     }
                 }
-                Text(
-                    listOf(p["Área"].orEmpty(), valorPlanejado(p["Valor (R$)"])).filter { it.isNotBlank() }.joinToString(" · "),
-                    style = MaterialTheme.typography.bodySmall,
-                )
+                listOf(p["Área"].orEmpty(), valorPlanejado(p["Valor (R$)"]))
+                    .filter { it.isNotBlank() && it != "—" }
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { Text(it.joinToString(" · "), style = MaterialTheme.typography.bodySmall) }
                 p["Observação"]?.takeIf { it.isNotBlank() }?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

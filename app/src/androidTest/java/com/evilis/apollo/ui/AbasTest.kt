@@ -88,5 +88,7 @@ class AbasTest {
         ver("Torneira")
         ver("Casa · R$ 80–120")
         ver("trocar o reparo")
+        ver("feito")
+        ver("P2")
     }
 }

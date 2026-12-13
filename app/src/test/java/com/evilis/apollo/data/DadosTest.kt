@@ -209,8 +209,12 @@ class DadosTest {
         assertFalse(planejadoFeito(null))
         assertFalse(planejadoFeito("Feito")) // o painel testa /feito/ sem ignorar maiúsculas
         assertEquals("R$ 80–120", valorPlanejado(dados.planejados[1]["Valor (R$)"]))
-        assertEquals("—", valorPlanejado(dados.planejados[0]["Valor (R$)"]))
-        assertEquals("—", valorPlanejado("—"))
+        assertEquals("", valorPlanejado(dados.planejados[0]["Valor (R$)"]))
+        assertEquals("?", valorPlanejado("?"))
+        assertEquals("R$ 0", valorPlanejado("0"))
+        assertEquals(1, nivelPrioridade("P1"))
+        assertEquals(2, nivelPrioridade("p2"))
+        assertEquals(0, nivelPrioridade("—"))
     }
 
     @Test fun numero_em_reais() {
