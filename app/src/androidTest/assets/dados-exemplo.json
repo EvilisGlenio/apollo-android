@@ -17,7 +17,11 @@
   {"nome": "Reserva R$ 1.000", "status": "em andamento", "alvo": 1000.0, "atual": 250.0, "prazo": "2027-01", "concluido": "", "ordem": 3.0},
   {"nome": "Sem alvo", "status": "", "alvo": null, "atual": 0.0, "prazo": "", "concluido": "", "ordem": 2.0}
  ],
- "plano": {"reserva": 5100.0}, "futuro": {"perfil": {}, "projetos": []}, "arca": [],
+ "plano": {"reserva": 3000.0, "inicio": "2027-04", "carteira0": 1000.0, "aporte": 50.0, "aporte_desde": "2027-05", "decimo": 1500.0, "rend": 0.5,
+  "reserva_meses": [{"mes": "2026-12", "valor": 1200.0}, {"mes": "2027-01", "valor": 2100.0}, {"mes": "2027-02", "valor": 3000.0}, {"mes": "2027-03", "valor": 3000.0}],
+  "marcos": [{"nome": "Primeiros R$ 10 mil investidos", "valor": 10000.0}, {"nome": "R$ 20 mil investidos", "valor": 20000.0}, {"nome": "Zero", "valor": 0.0}]},
+ "futuro": {"perfil": {}, "projetos": []},
+ "arca": [{"grupo": "A: Ações", "%": "20%", "em R$ 10 mil": "2.000"}, {"grupo": "C: Caixa", "%": "80%", "em R$ 10 mil": "8.000"}, {"grupo": "Nada", "%": "0%", "em R$ 10 mil": "0"}],
  "dividas": [{"dívida": "Cartão de crédito", "vencida em": "2024-01-20", "à vista": "R$ 1.234,56 (de R$ 5.000)", "metas": "Quitar cartão atrasado"}],
  "planejados": [{"Prioridade": "P1", "Item": "Porta"}, {"Prioridade": "P2", "Área": "Casa", "Item": "Torneira", "Valor (R$)": "80–120", "Observação": "trocar o reparo", "Status": "feito"}],
  "lanc": [["2026-12-01", "Conta A", -45.9, "despesa", "mercado", "Mercadinho"], ["2026-12-05", "Conta A", 4000.0, "receita", "salário CLT", "Salário"]]

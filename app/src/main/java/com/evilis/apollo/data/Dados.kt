@@ -8,7 +8,7 @@ import kotlinx.serialization.json.jsonPrimitive
 
 /**
  * Espelho do dados.json que o dashboard.py grava no vault do Apollo.
- * Campos que o app ainda não usa (plano, futuro, arca) ficam de fora;
+ * Campos que o app ainda não usa (futuro) ficam de fora;
  * o Json ignora chaves desconhecidas.
  */
 @Serializable
@@ -28,6 +28,10 @@ data class Dados(
     val dividas: List<Map<String, String>> = emptyList(),
     /** Linhas da tabela do Gastos planejados.md. */
     val planejados: List<Map<String, String>> = emptyList(),
+    /** Planos.md: reserva, início dos investimentos, aporte, 13º e marcos. */
+    val plano: Plano = Plano(),
+    /** Tabela da carteira ARCA: grupo, "%" e "em R$ 10 mil". */
+    val arca: List<Map<String, String>> = emptyList(),
     /** [data, conta, valor, tipo, categoria, descricao] */
     val lanc: List<JsonArray> = emptyList(),
 ) {
@@ -99,3 +103,23 @@ data class Lancamento(
     val categoria: String,
     val descricao: String,
 )
+
+@Serializable
+data class Plano(
+    val reserva: Double = 0.0,
+    val inicio: String = "",
+    val carteira0: Double = 0.0,
+    val aporte: Double = 0.0,
+    val aporte_desde: String = "",
+    val decimo: Double = 0.0,
+    /** Rendimento da carteira, em % ao mês. */
+    val rend: Double = 0.0,
+    val reserva_meses: List<ReservaMes> = emptyList(),
+    val marcos: List<Marco> = emptyList(),
+)
+
+@Serializable
+data class ReservaMes(val mes: String = "", val valor: Double = 0.0)
+
+@Serializable
+data class Marco(val nome: String = "", val valor: Double = 0.0)
