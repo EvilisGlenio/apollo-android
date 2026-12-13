@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Apolo: o sol e três barras que sobem. Tudo dentro da
+<!-- Apollo: o sol e três barras que sobem. Tudo dentro da
      zona segura de 66dp (círculo de raio 33 no centro), porque o launcher
-     corta o resto. Também serve de ícone monocromático (Android 13+). -->
+     corta o resto. O ícone monocromático (Android 13+) é este
+     mesmo desenho, reduzido, em ic_launcher_monochrome.xml. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -10,19 +11,19 @@
     <!-- sol -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M41,38m-6.5,0a6.5,6.5 0,1 1,13 0a6.5,6.5 0,1 1,-13 0" />
+        android:pathData="M41,36m-6.5,0a6.5,6.5 0,1 1,13 0a6.5,6.5 0,1 1,-13 0" />
     <!-- barras: crescem da esquerda para a direita -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M33,63a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v11h-10z" />
+        android:pathData="M33,61a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v11h-10z" />
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M48,54a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v20h-10z" />
+        android:pathData="M48,52a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v20h-10z" />
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M63,45a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v29h-10z" />
+        android:pathData="M63,43a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v29h-10z" />
     <!-- chão -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M34.5,77h37a1.5,1.5 0,0 1,0 3h-37a1.5,1.5 0,0 1,0 -3z" />
+        android:pathData="M36.5,75h33a1.5,1.5 0,0 1,0 3h-33a1.5,1.5 0,0 1,0 -3z" />
 </vector>
