@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-13 — Orçamento (#4)
+- Feito: aba Orçamento portada do JS do painel (drawTetos/drawCat) para Calculos.kt: meses do seletor a partir de nov/26, nota "Total: … no teto (transição|pós-bolsa). Vermelho = acima do teto.", botão "Mostrar N categorias ainda sem gasto" e "Para onde vai o dinheiro" como média mensal dos meses completos (top 10 + "outras (N)"), antes era a parte do mês escolhido. Testes no DadosTest.
+- Estado: falta conferir no emulador contra a aba Orçamento do painel (mês atual) e o segundo teto a partir de abr/2027 (coberto em teste).
+- Próximo: conferir no emulador e marcar orcamento; depois #5 (Metas).
+
 ## 2026-12-12 (noite) — dados-github no emulador
 - Feito: #1 fechada (dados.json na main do vault, 9dca463). App rodado no emulador Medium Phone API 37 com token real: "Conecte o Apollo" sem token; Visão geral com "Lançamentos até 10/12/2026"; segunda atualização mostra "Nada mudou"; em modo avião abre a cópia salva. O aviso offline mostrava o erro cru do Android em inglês; agora `mensagemDeErro` (data/Erros.kt) traduz para "Sem internet." etc., com ErrosTest.
 - Estado: dados-github ainda passes:false: falta ver no emulador a frase nova em modo avião ("Sem internet. Mostrando a última cópia salva.") e 401/403/404 na tela (testar token errado apaga o token salvo, então fica para o Evilis).

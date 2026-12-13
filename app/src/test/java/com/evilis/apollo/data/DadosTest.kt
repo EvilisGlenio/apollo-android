@@ -48,6 +48,32 @@ class DadosTest {
         assertEquals(0.0, dez.getValue("lazer").gasto, 0.001)
     }
 
+    @Test fun orcamento_igual_ao_painel() {
+        assertEquals(listOf("2026-12", "2026-11"), dados.mesesDoOrcamento())
+        val dez = dados.tetosDoMes("2026-12")
+        assertEquals(
+            "Total: R\$ 230,00 de R\$ 535,00 no teto (transição). Vermelho = acima do teto.",
+            notaOrcamento(dez, "2026-12").replace('\u00A0', ' '),
+        )
+        assertTrue(notaOrcamento(dez, "2027-04").contains("(pós-bolsa)"))
+        assertEquals(2, dez.count { it.gasto == 0.0 })
+        assertEquals("Mostrar 2 categorias ainda sem gasto", textoZerados(2, false))
+        assertEquals("Esconder categorias sem gasto", textoZerados(2, true))
+    }
+
+    @Test fun para_onde_vai_o_dinheiro_usa_media_dos_meses_completos() {
+        val m = dados.mediasPorCategoria()!!
+        assertEquals(listOf("mercado", "energia"), m.itens.map { it.categoria })
+        assertEquals(350.0, m.itens[0].media, 0.001)
+        assertEquals("Média mensal de nov/26 a nov/26: R\$ 500", m.subtitulo.replace('\u00A0', ' '))
+        val muitas = (1..12).associate { "c$it" to it.toDouble() }
+        val outra = dados.copy(resumo = listOf(dados.resumo[1].copy(cat = muitas), dados.resumo[2]))
+        val itens = outra.mediasPorCategoria()!!.itens
+        assertEquals(11, itens.size)
+        assertEquals("outras (2)", itens.last().categoria)
+        assertEquals(3.0, itens.last().media, 0.001)
+    }
+
     @Test fun metas_e_dividas() {
         assertEquals("Sem alvo", dados.proximasMetas().first().nome)
         assertEquals("Reserva R$ 1.000", dados.metaAtual()?.nome)
