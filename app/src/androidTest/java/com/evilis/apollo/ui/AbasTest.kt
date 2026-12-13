@@ -81,4 +81,14 @@ class AbasTest {
         regra.onNodeWithText("Só consumo").performClick()
         ver("1 lançamentos · entradas R$ 0,00 · saídas R$ 45,90 (só consumo)")
     }
+
+    @Test fun gastos_planejados_mostra_as_linhas_do_vault() {
+        abrir { PlanejadosScreen(dados, PaddingValues()) }
+        ver("Porta")
+        ver("Torneira")
+        ver("Casa · R$ 80–120")
+        ver("trocar o reparo")
+        ver("feito")
+        ver("P2")
+    }
 }

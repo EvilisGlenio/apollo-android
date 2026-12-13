@@ -60,6 +60,7 @@ import com.evilis.apollo.ui.ApolloViewModel
 import com.evilis.apollo.ui.LancamentosScreen
 import com.evilis.apollo.ui.MetasScreen
 import com.evilis.apollo.ui.OrcamentoScreen
+import com.evilis.apollo.ui.PlanejadosScreen
 import com.evilis.apollo.ui.VisaoScreen
 import com.evilis.apollo.ui.theme.ApolloTheme
 
@@ -98,11 +99,13 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Aba(val titulo: String, val simbolo: String) {
+/** Abas principais ficam na barra de baixo; as outras, no item "Mais". */
+private enum class Aba(val titulo: String, val simbolo: String, val principal: Boolean = true) {
     Visao("Visão geral", "◉"),
     Orcamento("Orçamento", "▤"),
     Metas("Metas", "◎"),
     Lancamentos("Lançamentos", "≡"),
+    Planejados("Gastos planejados", "✎", principal = false),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -111,6 +114,7 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
     val estado by vm.estado.collectAsStateWithLifecycle()
     var aba by rememberSaveable { mutableStateOf(Aba.Visao) }
     var menuAberto by remember { mutableStateOf(false) }
+    var maisAberto by remember { mutableStateOf(false) }
     // Guarda o estado de cada aba (filtros, rolagem) ao trocar de aba.
     val estadoAbas = rememberSaveableStateHolder()
     var mostrarConfiguracoes by remember { mutableStateOf(false) }
@@ -155,14 +159,32 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
         },
         bottomBar = {
             NavigationBar {
-                Aba.entries.forEach { a ->
+                Aba.entries.filter { it.principal }.forEach { a ->
                     NavigationBarItem(
                         selected = aba == a,
                         onClick = { aba = a },
                         icon = { Text(a.simbolo, fontSize = 20.sp) },
-                        label = { Text(a.titulo) },
+                        label = { Text(a.titulo, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                     )
                 }
+                NavigationBarItem(
+                    selected = !aba.principal,
+                    onClick = { maisAberto = true },
+                    icon = {
+                        Box {
+                            Text("⋯", fontSize = 20.sp)
+                            DropdownMenu(expanded = maisAberto, onDismissRequest = { maisAberto = false }) {
+                                Aba.entries.filterNot { it.principal }.forEach { a ->
+                                    DropdownMenuItem(
+                                        text = { Text("${a.simbolo}  ${a.titulo}") },
+                                        onClick = { aba = a; maisAberto = false },
+                                    )
+                                }
+                            }
+                        }
+                    },
+                    label = { Text("Mais", style = MaterialTheme.typography.labelSmall) },
+                )
             }
         },
     ) { padding ->
@@ -189,6 +211,7 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
                             Aba.Orcamento -> OrcamentoScreen(dados, conteudo)
                             Aba.Metas -> MetasScreen(dados, conteudo)
                             Aba.Lancamentos -> LancamentosScreen(dados, conteudo)
+                            Aba.Planejados -> PlanejadosScreen(dados, conteudo)
                         }
                     }
                     estado.config.token.isBlank() -> Conectar { mostrarConfiguracoes = true }

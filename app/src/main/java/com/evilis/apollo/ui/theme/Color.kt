@@ -21,3 +21,5 @@ val Renda = Color(0xFF257DE0)
 val Consumo = Color(0xFFF47230)
 val Bom = Color(0xFF0A8A1F)
 val Ruim = Color(0xFFD63A3B)
+/** Painel: --warn (claro). */
+val Alerta = Color(0xFFB07800)

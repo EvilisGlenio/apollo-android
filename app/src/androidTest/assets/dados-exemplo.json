@@ -19,6 +19,6 @@
  ],
  "plano": {"reserva": 5100.0}, "futuro": {"perfil": {}, "projetos": []}, "arca": [],
  "dividas": [{"dívida": "Cartão de crédito", "vencida em": "2024-01-20", "à vista": "R$ 1.234,56 (de R$ 5.000)", "metas": "Quitar cartão atrasado"}],
- "planejados": [{"Prioridade": "P1", "Item": "Porta"}],
+ "planejados": [{"Prioridade": "P1", "Item": "Porta"}, {"Prioridade": "P2", "Área": "Casa", "Item": "Torneira", "Valor (R$)": "80–120", "Observação": "trocar o reparo", "Status": "feito"}],
  "lanc": [["2026-12-01", "Conta A", -45.9, "despesa", "mercado", "Mercadinho"], ["2026-12-05", "Conta A", 4000.0, "receita", "salário CLT", "Salário"]]
 }

@@ -114,7 +114,7 @@
         "mesmas linhas da tabela do Gastos planejados.md"
       ],
       "issue": 10,
-      "passes": false
+      "passes": true
     },
     {
       "id": "icone",
