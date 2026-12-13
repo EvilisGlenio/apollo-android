@@ -8,8 +8,7 @@ import kotlinx.serialization.json.jsonPrimitive
 
 /**
  * Espelho do dados.json que o dashboard.py grava no vault do Apollo.
- * Campos que o app ainda não usa (futuro) ficam de fora;
- * o Json ignora chaves desconhecidas.
+ * O Json ignora chaves desconhecidas.
  */
 @Serializable
 data class Dados(
@@ -32,6 +31,8 @@ data class Dados(
     val plano: Plano = Plano(),
     /** Tabela da carteira ARCA: grupo, "%" e "em R$ 10 mil". */
     val arca: List<Map<String, String>> = emptyList(),
+    /** Futuro.md: perfil da aposentadoria e projetos do casal. */
+    val futuro: Futuro = Futuro(),
     /** [data, conta, valor, tipo, categoria, descricao] */
     val lanc: List<JsonArray> = emptyList(),
 ) {
@@ -123,3 +124,33 @@ data class ReservaMes(val mes: String = "", val valor: Double = 0.0)
 
 @Serializable
 data class Marco(val nome: String = "", val valor: Double = 0.0)
+
+@Serializable
+data class Futuro(val perfil: PerfilFuturo = PerfilFuturo(), val projetos: List<Projeto> = emptyList())
+
+/** Campos que faltam no Futuro.md caem no padrão do painel (alguns vêm do Planos.md). */
+@Serializable
+data class PerfilFuturo(
+    val idade: Double? = null,
+    val apos: Double? = null,
+    val renda: Double? = null,
+    val outras: Double? = null,
+    val aporte: Double? = null,
+    val extra: Double? = null,
+    val patrimonio: Double? = null,
+    /** % ao ano acima da inflação. */
+    val rend: Double? = null,
+    val ate: Double? = null,
+)
+
+@Serializable
+data class Projeto(
+    val nome: String = "",
+    val tipo: String = "",
+    val prioridade: String = "",
+    val data: String = "",
+    val valor: Double = 0.0,
+    val ativo: Boolean = false,
+    val vezes: Double = 1.0,
+    val cada: Double = 1.0,
+)
