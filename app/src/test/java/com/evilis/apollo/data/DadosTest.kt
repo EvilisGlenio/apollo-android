@@ -171,14 +171,20 @@ class DadosTest {
         assertEquals("27-01", mesAno("27-01"))
     }
 
-    private val comLanc = dados.copy(lancamentos = listOf(
+    private fun linha(l: Lancamento) = kotlinx.serialization.json.buildJsonArray {
+        add(kotlinx.serialization.json.JsonPrimitive(l.data)); add(kotlinx.serialization.json.JsonPrimitive(l.conta))
+        add(kotlinx.serialization.json.JsonPrimitive(l.valor)); add(kotlinx.serialization.json.JsonPrimitive(l.tipo))
+        add(kotlinx.serialization.json.JsonPrimitive(l.categoria)); add(kotlinx.serialization.json.JsonPrimitive(l.descricao))
+    }
+
+    private val comLanc = dados.copy(lanc = listOf(
         Lancamento("2026-11-30", "Conta A", -10.0, "despesa", "mercado", "Feira"),
         Lancamento("2026-12-01", "Conta A", -45.9, "despesa", "mercado", "Mercadinho"),
         Lancamento("2026-12-03", "Conta B", 5.0, "estorno", "mercado", "Devolução"),
         Lancamento("2026-12-05", "Conta A", 4000.0, "receita", "salário CLT", "Salário"),
         Lancamento("2026-12-06", "Conta B", -100.0, "transferencia", "", "Pix para Conta A"),
         Lancamento("2026-12-07", "Conta B", -20.0, "despesa", "lazer", "Cinema"),
-    ))
+    ).map(::linha))
 
     @Test fun lancamentos_igual_ao_painel() {
         val merc = comLanc.filtrarLancamentos(FiltroLanc(mes = "2026-12", busca = " Mercado "))
