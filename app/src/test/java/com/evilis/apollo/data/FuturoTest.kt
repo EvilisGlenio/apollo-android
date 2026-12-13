@@ -40,6 +40,10 @@ class FuturoTest {
         val ok = semCarro.chamadaFuturo(hoje)
         assertTrue(ok.chega)
         assertEquals("Com R$ 2.500/mês vocês chegam lá: o dinheiro dura até os 85.", semNbsp(ok.situacao))
+        assertEquals(
+            "Para se aposentar aos 60 com R$ 3.000 por mês, vocês precisam juntar R$ 529.539 (em dinheiro de hoje) e investir R$ 1.510/mês.",
+            semNbsp(ok.principal),
+        )
     }
 
     @Test fun projetos_por_prioridade() {
@@ -65,7 +69,52 @@ class FuturoTest {
         assertEquals(dados.plano.aporte, p.aporte, 0.0)
         assertEquals(dados.plano.decimo, p.extra, 0.0)
         assertEquals(dados.plano.carteira0, p.patrimonio, 0.0)
-        assertEquals("Nenhum", if (d.colunasProjetos(hoje).all { it.itens.isEmpty() }) "Nenhum" else "")
-        assertEquals(hoje + 120, limiteVista(VistaFuturo.Dez, hoje, d.simularFuturo(hoje, 0.0)))
+        assertEquals(5000.0, p.renda, 0.0)
+        assertEquals(0.0, p.outras, 0.0)
+        assertEquals(4.0, p.rend, 0.0)
+        assertEquals(95.0, p.ate, 0.0)
+        assertTrue(d.colunasProjetos(hoje).all { it.itens.isEmpty() })
+        assertEquals(781, d.simularFuturo(hoje, p.aporte).pontos.size)
+        val c = d.chamadaFuturo(hoje)
+        assertEquals(
+            "Para se aposentar aos 65 com R$ 5.000 por mês, vocês precisam juntar R$ 1.056.409 (em dinheiro de hoje) e investir R$ 1.047/mês.",
+            semNbsp(c.principal),
+        )
+        assertEquals("Com R$ 50/mês, o dinheiro acaba aos 67 anos. Faltam R$ 997/mês.", semNbsp(c.situacao))
+        val s = d.simularFuturo(hoje, 0.0)
+        assertEquals(hoje + 120, limiteVista(VistaFuturo.Dez, hoje, s))
+        assertEquals(hoje + 240, limiteVista(VistaFuturo.Vinte, hoje, s))
+        assertEquals(s.aposentadoria + 12, limiteVista(VistaFuturo.Apos, hoje, s))
+        assertEquals(s.fim, limiteVista(VistaFuturo.Tudo, hoje, s))
+    }
+
+    private fun comPerfil(f: (PerfilFuturo) -> PerfilFuturo) =
+        dados.copy(futuro = dados.futuro.copy(projetos = emptyList(), perfil = f(dados.futuro.perfil)))
+
+    @Test fun patrimonio_que_ja_basta_e_rendimento_zero() {
+        val rico = comPerfil { it.copy(patrimonio = 2_000_000.0) }
+        assertEquals(0.0, rico.aporteNecessario(hoje), 0.0)
+        assertTrue(semNbsp(rico.chamadaFuturo(hoje).principal)!!.endsWith("e investir R$ 0/mês."))
+        val zero = comPerfil { it.copy(rend = 0.0) }
+        assertEquals(750000.0, zero.simularFuturo(hoje, 300.0).preciso, 0.001)
+        assertEquals("Com R$ 300/mês, o dinheiro acaba aos 63 anos. Faltam R$ 2.721/mês.", semNbsp(zero.chamadaFuturo(hoje).situacao))
+        // Aposentar depois do "viver até": o "no aposentar" cai no último ponto, como no painel.
+        val tarde = comPerfil { it.copy(apos = 90.0) }
+        val s = tarde.simularFuturo(hoje, 300.0)
+        assertEquals(s.pontos.last().patrimonio, s.noAposentar, 0.0)
+    }
+
+    @Test fun projeto_sem_data_e_ordem_na_coluna() {
+        val d = dados.copy(futuro = dados.futuro.copy(projetos = listOf(
+            Projeto("B", prioridade = "desejo", data = "2029-01", valor = 10.0, ativo = true),
+            Projeto("Sem data", prioridade = "desejo", valor = 10.0, ativo = true),
+            Projeto("A", prioridade = "desejo", data = "2028-01", valor = 10.0, ativo = true, vezes = 3.0),
+        )))
+        val col = d.colunasProjetos(hoje)[1]
+        assertEquals(listOf("Sem data", "A", "B"), col.itens.map { it.nome })
+        assertEquals("sem data", col.itens[0].quando)
+        assertNull(col.itens[0].situacao)
+        assertEquals("jan/2028 · 3× a cada 1 ano", col.itens[1].quando)
+        assertEquals("R$ 50 · 3 projetos", semNbsp(col.subtitulo))
     }
 }

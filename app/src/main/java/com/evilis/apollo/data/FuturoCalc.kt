@@ -7,6 +7,7 @@ import kotlin.math.pow
 
 // Aba Futuro, só leitura: porte do JS "futuro (simulador da aposentadoria + projetos)" do dashboard.py
 // (fuPadrao, fuOcorrencias, fuSim, fuNecessario e o texto de #fu-call). Sem os controles de edição do painel.
+// Divergência proposital: idade fracionária sai com vírgula ("60,5"), o painel escreve "60.5".
 
 /** Perfil com os padrões do painel (fuPadrao). */
 data class Perfil(
@@ -123,7 +124,10 @@ val PRIORIDADES = listOf("essencial" to "Essencial", "desejo" to "Desejo", "sonh
 
 data class ColunaProjetos(val nome: String, val subtitulo: String, val itens: List<ItemProjeto>)
 
-data class ItemProjeto(val quando: String, val nome: String, val valor: String, val ativo: Boolean, val situacao: String?, val cabe: Boolean)
+data class ItemProjeto(
+    val quando: String, val nome: String, val tipo: String, val valor: String,
+    val ativo: Boolean, val situacao: String?, val cabe: Boolean,
+)
 
 /** Colunas de projetos por prioridade (painel: #fu-cols), com "Cabe"/"Falta" pela simulação do aporte atual. */
 fun Dados.colunasProjetos(hoje: Int): List<ColunaProjetos> {
@@ -145,7 +149,7 @@ fun Dados.colunasProjetos(hoje: Int): List<ColunaProjetos> {
                 situacao = if (cabe) "Cabe: nessa data vocês terão ~${brl0(antes!!.patrimonio)}"
                 else "Falta ~${brl0(p.valor - max(antes?.patrimonio ?: 0.0, 0.0))} nessa data"
             }
-            ItemProjeto((k0?.let { nomeIndice(it) } ?: "sem data") + rep, p.nome, brl0(p.valor), p.ativo, situacao, cabe)
+            ItemProjeto((k0?.let { nomeIndice(it) } ?: "sem data") + rep, p.nome, p.tipo, brl0(p.valor), p.ativo, situacao, cabe)
         }
         ColunaProjetos(nome, sub, itens)
     }
