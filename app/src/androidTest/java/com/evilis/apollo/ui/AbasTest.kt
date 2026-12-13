@@ -108,4 +108,15 @@ class AbasTest {
         abrir { PlanosScreen(dados.copy(plano = com.evilis.apollo.data.Plano(), arca = emptyList()), PaddingValues(), hoje = 2026 * 12 + 11) }
         ver("Começar a investir")
     }
+
+    @Test fun futuro_mostra_chamada_e_projetos() {
+        abrir { FuturoScreen(dados, PaddingValues(), hoje = 2026 * 12 + 11) }
+        ver("Para se aposentar aos 60 com R$ 3.000 por mês, vocês precisam juntar R$ 529.539 (em dinheiro de hoje) e investir R$ 2.000/mês.")
+        ver("Com R$ 300/mês, o dinheiro acaba aos 60 anos. Faltam R$ 1.700/mês.")
+        ver("Cabe: nessa data vocês terão ~R$ 9.799")
+        ver("Falta ~R$ 76.738 nessa data")
+        ver("jun/2027 · desligado")
+        regra.onNodeWithText("10 anos").performClick()
+        ver("R$ 90.000 · 1 projeto")
+    }
 }
