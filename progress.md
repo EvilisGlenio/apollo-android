@@ -2,8 +2,8 @@
 
 ## 2026-12-13 — Metas (#5)
 - Feito: aba Metas portada do JS do painel (#meta-hero, #l-metas, #l-conq, #t-div) para Calculos.kt: percentual com Math.round, meta feita só pelo status "conclu…", hero com Falta/Prazo/Ritmo/Depois, linhas "atual de alvo · N%" ou "valor a definir", conquistadas com valor e dia e subtítulo "N de M metas", dívidas com Venceu, Negociado sem parêntese e "quitada em dd/mm · valor". Testes no DadosTest.
-- Estado: CI e conferência no emulador pendentes.
-- Próximo: conferir no emulador contra a aba Metas do painel; depois #6 (Lançamentos).
+- Estado: PR 16, CI verde. Conferido no emulador contra a aba Metas do painel: hero (pct, Falta, Prazo, Ritmo, Depois), próximas metas na ordem, conquistadas "N de M metas" na ordem, dívidas quitadas em verde e o 41% da Visão geral batem. metas passes:true. O fixture tinha a dívida com valores reais; trocados por inventados.
+- Próximo: #6 (Lançamentos).
 
 ## 2026-12-13 — Orçamento (#4)
 - Feito: aba Orçamento portada do JS do painel (drawTetos/drawCat) para Calculos.kt: meses do seletor a partir de nov/26, nota "Total: … no teto (transição|pós-bolsa). Vermelho = acima do teto.", botão "Mostrar N categorias ainda sem gasto" e "Para onde vai o dinheiro" como média mensal dos meses completos (top 10 + "outras (N)"), antes era a parte do mês escolhido. Testes no DadosTest.
