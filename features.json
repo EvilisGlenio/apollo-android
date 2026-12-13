@@ -54,7 +54,7 @@
         "ordem e percentuais iguais à aba Metas do painel"
       ],
       "issue": 5,
-      "passes": false
+      "passes": true
     },
     {
       "id": "lancamentos",
