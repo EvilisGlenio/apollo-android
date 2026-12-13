@@ -164,7 +164,7 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
                         selected = aba == a,
                         onClick = { aba = a },
                         icon = { Text(a.simbolo, fontSize = 20.sp) },
-                        label = { Text(a.titulo, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+                        label = { Text(a.titulo, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                     )
                 }
                 NavigationBarItem(
@@ -183,7 +183,7 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
                             }
                         }
                     },
-                    label = { Text("Mais") },
+                    label = { Text("Mais", style = MaterialTheme.typography.labelSmall) },
                 )
             }
         },

@@ -292,3 +292,9 @@ fun valorPlanejado(v: String?): String {
 
 /** Painel: pílula da prioridade é vermelha em P1, amarela em P2 e neutra nas outras. */
 fun nivelPrioridade(p: String?): Int = when (p?.trim()?.uppercase()) { "P1" -> 1; "P2" -> 2; else -> 0 }
+
+/** Item cancelado no vault vem como "~~texto~~" (Markdown riscado). */
+fun riscado(s: String): Boolean = s.trim().let { it.length > 4 && it.startsWith("~~") && it.endsWith("~~") }
+
+/** Tira a marcação de Markdown que o painel mostra crua: "~~" e crases. */
+fun textoSimples(s: String): String = s.replace("~~", "").replace("`", "").trim()

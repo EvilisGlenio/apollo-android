@@ -12,10 +12,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.evilis.apollo.data.Dados
 import com.evilis.apollo.data.nivelPrioridade
 import com.evilis.apollo.data.planejadoFeito
+import com.evilis.apollo.data.riscado
+import com.evilis.apollo.data.textoSimples
 import com.evilis.apollo.data.valorPlanejado
 import com.evilis.apollo.ui.theme.Alerta
 import com.evilis.apollo.ui.theme.Bom
@@ -48,7 +51,13 @@ fun PlanejadosScreen(dados: Dados, padding: PaddingValues) {
                             else -> MaterialTheme.colorScheme.onSurfaceVariant
                         },
                     )
-                    Text(p["Item"].orEmpty(), Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+                    val item = p["Item"].orEmpty()
+                    Text(
+                        textoSimples(item),
+                        Modifier.weight(1f),
+                        fontWeight = FontWeight.SemiBold,
+                        textDecoration = if (riscado(item)) TextDecoration.LineThrough else null,
+                    )
                     val status = p["Status"].orEmpty()
                     if (status.isNotBlank()) {
                         Text(
@@ -63,7 +72,7 @@ fun PlanejadosScreen(dados: Dados, padding: PaddingValues) {
                     .takeIf { it.isNotEmpty() }
                     ?.let { Text(it.joinToString(" · "), style = MaterialTheme.typography.bodySmall) }
                 p["Observação"]?.takeIf { it.isNotBlank() }?.let {
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(textoSimples(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

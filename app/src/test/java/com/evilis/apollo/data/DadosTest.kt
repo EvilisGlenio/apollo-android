@@ -215,6 +215,10 @@ class DadosTest {
         assertEquals(1, nivelPrioridade("P1"))
         assertEquals(2, nivelPrioridade("p2"))
         assertEquals(0, nivelPrioridade("—"))
+        assertTrue(riscado("~~Viagem cancelada~~"))
+        assertFalse(riscado("Viagem"))
+        assertEquals("Viagem cancelada", textoSimples("~~Viagem cancelada~~"))
+        assertEquals("ver veículos", textoSimples("ver `veículos`"))
     }
 
     @Test fun numero_em_reais() {
