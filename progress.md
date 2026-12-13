@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-13 — Visão geral (#3)
+- Feito: painel web gerado do mesmo dados.json (9dca463) e comparado com o app no emulador: frase do mês, dinheiro nas contas, renda, consumo, sobra e meta de agora batem; saldos e a receber também. Legendas alinhadas ao painel: "N contas com saldo", "N pendentes · M feitas" nas tarefas e a nota do gráfico (sobra do mês, * mês em andamento), com testes no DadosTest.
+- Estado: falta ver no emulador o gráfico rolando a tela (o painel mostra ago/26 a dez/26) e o tema claro e escuro, com a build nova.
+- Próximo: rodar a build desta branch no emulador, conferir gráfico e temas, marcar visao-geral; depois #4 (Orçamento).
+
 ## 2026-12-12 (noite) — dados-github no emulador
 - Feito: #1 fechada (dados.json na main do vault, 9dca463). App rodado no emulador Medium Phone API 37 com token real: "Conecte o Apollo" sem token; Visão geral com "Lançamentos até 10/12/2026"; segunda atualização mostra "Nada mudou"; em modo avião abre a cópia salva. O aviso offline mostrava o erro cru do Android em inglês; agora `mensagemDeErro` (data/Erros.kt) traduz para "Sem internet." etc., com ErrosTest.
 - Estado: dados-github ainda passes:false: falta ver no emulador a frase nova em modo avião ("Sem internet. Mostrando a última cópia salva.") e 401/403/404 na tela (testar token errado apaga o token salvo, então fica para o Evilis).

@@ -44,6 +44,19 @@ fun Dados.mesParcial(mes: String): Boolean = ultimo_lancamento.startsWith(mes)
 /** Soma dos saldos do Home.md (os com ~ são estimativa). */
 fun Dados.caixa(): Double = saldos.mapNotNull { it.saldo }.sum()
 
+/** Legenda do KPI "Dinheiro nas contas", igual ao painel: conta só os saldos positivos. */
+fun Dados.detalheCaixa(): String {
+    val positivas = saldos.filter { (it.saldo ?: 0.0) > 0 }
+    return if (positivas.isEmpty()) "Soma dos saldos do Home.md (os com ~ são estimativa)"
+    else "${positivas.size} contas com saldo · valores com ~ são estimativa"
+}
+
+/** Cabeçalho das tarefas, igual ao painel: "N pendentes · M feitas". */
+fun Dados.resumoTarefas(): String {
+    val feitas = tarefas.count { it.feita }
+    return "${tarefas.size - feitas} pendentes · $feitas feitas"
+}
+
 /** O Orçamento.md tem dois tetos: até março/2027 e a partir de abril/2027. */
 fun faseTeto(mes: String): Int = if (mes < "2027-04") 0 else 1
 

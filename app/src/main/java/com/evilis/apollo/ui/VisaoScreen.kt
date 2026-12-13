@@ -20,7 +20,9 @@ import com.evilis.apollo.data.brl0
 import com.evilis.apollo.data.caixa
 import com.evilis.apollo.data.kpiDivida
 import com.evilis.apollo.data.mesParcial
+import com.evilis.apollo.data.detalheCaixa
 import com.evilis.apollo.data.mesesComRenda
+import com.evilis.apollo.data.resumoTarefas
 import com.evilis.apollo.data.metaAtual
 import com.evilis.apollo.data.nomeMes
 import com.evilis.apollo.data.nomeMesLongo
@@ -54,7 +56,7 @@ fun VisaoScreen(dados: Dados, padding: PaddingValues) {
             }
         }
         item {
-            Kpi("Dinheiro nas contas", brl(dados.caixa()), "Soma dos saldos do Home.md (os com ~ são estimativa)")
+            Kpi("Dinheiro nas contas", brl(dados.caixa()), dados.detalheCaixa())
         }
         if (ultimo != null) {
             val sufixo = " · " + nomeMes(ultimo.mes) + if (dados.mesParcial(ultimo.mes)) " (parcial)" else ""
@@ -82,6 +84,12 @@ fun VisaoScreen(dados: Dados, padding: PaddingValues) {
                 Cartao {
                     TituloCartao("Renda × consumo por mês", "Consumo = despesas − estornos. Fatura, transferências e aplicações ficam fora.")
                     GraficoRendaConsumo(meses.takeLast(6)) { dados.mesParcial(it) }
+                    Text(
+                        "Linha verde/vermelha = sobra do mês." +
+                            (if (ultimo != null && dados.mesParcial(ultimo.mes)) " * mês em andamento." else ""),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }
@@ -118,7 +126,7 @@ fun VisaoScreen(dados: Dados, padding: PaddingValues) {
         if (pendentes.isNotEmpty()) {
             item {
                 Cartao {
-                    TituloCartao("Próximas tarefas")
+                    TituloCartao("Próximas tarefas", dados.resumoTarefas())
                     pendentes.forEach { Text("○  " + it.texto, style = MaterialTheme.typography.bodyMedium) }
                 }
             }

@@ -31,6 +31,14 @@ class DadosTest {
         assertEquals(200.0, dados.caixa(), 0.001)
     }
 
+    @Test fun detalhe_da_caixa_conta_so_saldos_positivos() {
+        assertEquals("2 contas com saldo · valores com ~ são estimativa", dados.detalheCaixa())
+    }
+
+    @Test fun resumo_das_tarefas() {
+        assertEquals("1 pendentes · 1 feitas", dados.resumoTarefas())
+    }
+
     @Test fun meses_com_renda_e_parcial() {
         assertEquals(listOf("2026-11", "2026-12"), dados.mesesComRenda().map { it.mes })
         assertTrue(dados.mesParcial("2026-12"))
