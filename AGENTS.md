@@ -21,7 +21,7 @@ Antes de entregar (igual ao CI): `bash init.sh` verde.
 - Push e PR só quando o Evilis pedir. Merge é sempre dele.
 
 ## Comandos
-- `bash init.sh`: build debug + testes de unidade. `bash init.sh stop`: para o daemon do Gradle.
+- `bash init.sh`: build debug, compila os testes de UI e roda os testes de unidade. `bash init.sh stop`: para o daemon do Gradle.
 - `./gradlew connectedDebugAndroidTest`: testes de UI no emulador.
 - `./gradlew installDebug`: instala no aparelho/emulador conectado.
 

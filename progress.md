@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-13 — Testes de UI (#7)
+- Feito: AbasTest (androidTest) abre cada aba com o dados-exemplo.json, sem rede, e confere um número calculado em cada uma (caixa, frase do mês, total do orçamento, percentual da meta, resumo e busca dos lançamentos). O fixture tem cópia em androidTest/assets; o FixtureTest garante que as duas são iguais. init.sh agora também compila os testes de UI (assembleDebugAndroidTest), então o CI pega erro de compilação neles.
+- Estado: connectedDebugAndroidTest ainda não rodou no emulador.
+- Próximo: rodar no emulador; depois a v2 (#8–#11).
+
 ## 2026-12-13 — Lançamentos (#6)
 - Feito: aba Lançamentos portada do JS do painel (drawLanc) para Calculos.kt: abre no mês do último lançamento, filtros de mês, conta, tipo e categoria (ordem pt-BR), busca em descrição, categoria e conta, "Só consumo" (despesa e estorno), mais recentes primeiro e resumo "N lançamentos · entradas · saídas". Sem o corte de 500: a lista é preguiçosa. Testes no DadosTest.
 - Estado: PR 17, CI verde. Conferido no emulador contra o painel: abertura em dez/26, busca "mercado", todos os meses (933, último 07/07), só consumo (entradas − saídas = consumo da Visão geral) e listas em ordem pt-BR batem. lancamentos passes:true. A rolagem com 933 itens não trava, mas engasga no emulador com build debug (~80% dos quadros atrasados): falta conferir num celular de verdade, por isso a #6 continua aberta. Trocar de aba zerava os filtros: agora cada aba guarda o estado (rememberSaveableStateHolder no MainActivity). Há lançamento com data depois do ultimo_lancamento (14/12 com topo "até 10/12"): vem do dados.json, o painel mostra igual.
