@@ -87,6 +87,7 @@ fun Dados.mediasPorCategoria(): MediasCategorias? {
     val soma = linkedMapOf<String, Double>()
     completos.forEach { r -> r.cat.forEach { (c, v) -> soma[c] = (soma[c] ?: 0.0) + v } }
     val lista = soma.map { (c, v) -> MediaCategoria(c, v / completos.size) }.filter { it.media > 0 }.sortedByDescending { it.media }
+    if (lista.isEmpty()) return null
     val total = lista.sumOf { it.media }
     val itens = lista.take(10).toMutableList()
     val resto = lista.drop(10).sumOf { it.media }

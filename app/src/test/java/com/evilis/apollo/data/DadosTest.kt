@@ -55,7 +55,15 @@ class DadosTest {
             "Total: R\$ 230,00 de R\$ 535,00 no teto (transição). Vermelho = acima do teto.",
             notaOrcamento(dez, "2026-12").replace('\u00A0', ' '),
         )
-        assertTrue(notaOrcamento(dez, "2027-04").contains("(pós-bolsa)"))
+        val abr = dados.copy(resumo = dados.resumo + dados.resumo[2].copy(mes = "2027-04"))
+        val linhasAbr = abr.tetosDoMes("2027-04").associateBy { it.categoria }
+        assertEquals(250.0, linhasAbr.getValue("mercado").teto!!, 0.001)
+        assertEquals(
+            "Total: R\$ 230,00 de R\$ 460,00 no teto (pós-bolsa). Vermelho = acima do teto.",
+            notaOrcamento(abr.tetosDoMes("2027-04"), "2027-04").replace('\u00A0', ' '),
+        )
+        assertEquals(listOf("2027-04", "2026-12", "2026-11"), abr.mesesDoOrcamento())
+        assertTrue(dados.copy(resumo = dados.resumo.take(1)).mesesDoOrcamento().isEmpty())
         assertEquals(2, dez.count { it.gasto == 0.0 })
         assertEquals("Mostrar 2 categorias ainda sem gasto", textoZerados(2, false))
         assertEquals("Esconder categorias sem gasto", textoZerados(2, true))
@@ -72,6 +80,8 @@ class DadosTest {
         assertEquals(11, itens.size)
         assertEquals("outras (2)", itens.last().categoria)
         assertEquals(3.0, itens.last().media, 0.001)
+        val semGasto = dados.copy(resumo = listOf(dados.resumo[1].copy(cat = mapOf("lazer" to 0.0)), dados.resumo[2]))
+        assertNull(semGasto.mediasPorCategoria())
     }
 
     @Test fun metas_e_dividas() {

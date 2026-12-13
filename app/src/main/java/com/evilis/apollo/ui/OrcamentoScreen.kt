@@ -40,14 +40,12 @@ import com.evilis.apollo.ui.theme.Ruim
 @Composable
 fun OrcamentoScreen(dados: Dados, padding: PaddingValues) {
     val meses = dados.mesesDoOrcamento()
-    var mes by rememberSaveable { mutableStateOf(meses.firstOrNull().orEmpty()) }
+    var mes by rememberSaveable(meses) { mutableStateOf(meses.firstOrNull().orEmpty()) }
     var menu by rememberSaveable { mutableStateOf(false) }
     var mostrarZerados by rememberSaveable { mutableStateOf(false) }
     val linhas = dados.tetosDoMes(mes)
     val visiveis = if (mostrarZerados) linhas else linhas.filter { it.gasto != 0.0 }
     val maximo = linhas.maxOfOrNull { maxOf(it.gasto, it.teto ?: 0.0) }?.takeIf { it > 0 } ?: 1.0
-    val totalGasto = linhas.sumOf { it.gasto }
-    val totalTeto = linhas.sumOf { it.teto ?: 0.0 }
     val zerados = linhas.count { it.gasto == 0.0 }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -77,9 +75,8 @@ fun OrcamentoScreen(dados: Dados, padding: PaddingValues) {
                 TituloCartao("Gastos do mês × teto do orçamento", "Barra = gasto · traço = teto (Orçamento.md)")
                 Text(
                     notaOrcamento(linhas, mes),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = if (totalGasto > totalTeto) Ruim else MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }

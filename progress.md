@@ -2,7 +2,7 @@
 
 ## 2026-12-13 — Orçamento (#4)
 - Feito: aba Orçamento portada do JS do painel (drawTetos/drawCat) para Calculos.kt: meses do seletor a partir de nov/26, nota "Total: … no teto (transição|pós-bolsa). Vermelho = acima do teto.", botão "Mostrar N categorias ainda sem gasto" e "Para onde vai o dinheiro" como média mensal dos meses completos (top 10 + "outras (N)"), antes era a parte do mês escolhido. Testes no DadosTest.
-- Estado: falta conferir no emulador contra a aba Orçamento do painel (mês atual) e o segundo teto a partir de abr/2027 (coberto em teste).
+- Estado: segundo teto (abr/2027) coberto em teste com mês sintético. Falta conferir no emulador contra a aba Orçamento do painel (mês atual).
 - Próximo: conferir no emulador e marcar orcamento; depois #5 (Metas).
 
 ## 2026-12-12 (noite) — dados-github no emulador
