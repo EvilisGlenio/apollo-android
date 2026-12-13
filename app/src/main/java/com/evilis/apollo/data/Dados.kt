@@ -81,7 +81,14 @@ data class Meta(
     val concluido: String = "",
     val ordem: Double = 99.0,
 ) {
-    val concluida: Boolean get() = status.contains("conclu", ignoreCase = true) || concluido.isNotBlank()
+    /** Para dívida quitada (painel: quitada = status "conclu…" ou data de conclusão). */
+    val concluida: Boolean get() = feita || concluido.isNotBlank()
+
+    /** Para as listas de metas (painel: só o status "conclu…" conta). */
+    val feita: Boolean get() = status.contains("conclu", ignoreCase = true)
+
+    /** Percentual inteiro como o painel: Math.round(min(atual / alvo, 1) * 100). */
+    val pct: Int get() = alvo?.takeIf { it > 0 }?.let { Math.round(minOf(atual / it, 1.0) * 100).toInt() } ?: 0
     val progresso: Float get() = alvo?.takeIf { it > 0 }?.let { (atual / it).coerceIn(0.0, 1.0).toFloat() } ?: 0f
 }
 

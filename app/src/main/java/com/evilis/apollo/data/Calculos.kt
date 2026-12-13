@@ -57,8 +57,6 @@ fun Dados.resumoTarefas(): String {
     return "${tarefas.size - feitas} pendentes · $feitas feitas"
 }
 
-private fun Meta.concluidaPeloStatus(): Boolean = Regex("conclu", RegexOption.IGNORE_CASE).containsMatchIn(status)
-
 /**
  * Frase do topo da Visão geral. Painel (dashboard.py, JS de #finding): sobra do último mês com renda,
  * "Dívidas atrasadas quitadas." quando todas as metas "Quitar…" estão concluídas e a primeira meta
@@ -73,8 +71,8 @@ fun Dados.fraseDoMes(): String? {
     sb.append(if (sobra >= 0) "sobraram " else "faltaram ").append(brl0(kotlin.math.abs(sobra)))
     sb.append(" (renda ").append(brl0(ultimo.renda)).append(" − consumo ").append(brl0(ultimo.consumo)).append(").")
     val quitar = metas.filter { it.nome.startsWith("Quitar") }
-    if (quitar.isNotEmpty() && quitar.all { it.concluidaPeloStatus() }) sb.append(" Dívidas atrasadas quitadas.")
-    metas.firstOrNull { !it.concluidaPeloStatus() && (it.alvo ?: 0.0) > 0 }?.let { sb.append(" Próxima meta: ").append(it.nome).append('.') }
+    if (quitar.isNotEmpty() && quitar.all { it.feita }) sb.append(" Dívidas atrasadas quitadas.")
+    metas.firstOrNull { !it.feita && (it.alvo ?: 0.0) > 0 }?.let { sb.append(" Próxima meta: ").append(it.nome).append('.') }
     return sb.toString()
 }
 
@@ -139,8 +137,64 @@ fun Dados.metaDaDivida(d: Map<String, String>): Meta? = metas.firstOrNull { it.n
 
 fun Dados.dividaQuitada(d: Map<String, String>): Boolean = metaDaDivida(d)?.concluida == true
 
-/** Metas em aberto, na ordem do plano. */
-fun Dados.proximasMetas(): List<Meta> = metas.filter { !it.concluida }.sortedWith(compareBy({ it.ordem }, { it.nome }))
+/** Metas em aberto, na ordem do plano (o dashboard.py já ordena por ordem e nome). Painel: JS de #l-metas. */
+fun Dados.proximasMetas(): List<Meta> = metas.filter { !it.feita }.sortedWith(compareBy({ it.ordem }, { it.nome }))
+
+/** "2026-12" ou "2026-12-31" -> "dez/2026" (painel: fm). */
+fun mesAno(data: String): String {
+    val p = data.split('-')
+    val m = p.getOrNull(1)?.toIntOrNull() ?: return data
+    return nomeMes("${p[0]}-%02d".format(m)).substringBefore('/') + "/" + p[0]
+}
+
+/** "2026-12-08" -> "08/12" (painel: fd). */
+fun diaMes(data: String): String = data.split('-').reversed().take(2).joinToString("/")
+
+/**
+ * Fatos da meta de agora. Painel (JS de #meta-hero): Falta, Prazo, Ritmo (falta ÷ meses até o prazo,
+ * contando o mês atual, mínimo 1) e Depois (a meta aberta seguinte).
+ */
+fun Dados.fatosMetaAtual(hoje: java.time.LocalDate): List<Pair<String, String>> {
+    val atual = metaAtual() ?: return emptyList()
+    val alvo = atual.alvo ?: 0.0
+    val falta = maxOf(alvo - atual.atual, 0.0)
+    val fatos = mutableListOf("Falta" to brl0(falta))
+    val partes = atual.prazo.split('-')
+    val ano = partes.getOrNull(0)?.toIntOrNull()
+    val mes = partes.getOrNull(1)?.toIntOrNull()
+    if (atual.prazo.isNotBlank() && ano != null && mes != null) {
+        fatos += "Prazo" to mesAno(atual.prazo)
+        val meses = maxOf((ano - hoje.year) * 12 + (mes - hoje.monthValue) + 1, 1)
+        if (falta > 0) fatos += "Ritmo" to brl0(falta / meses) + "/mês"
+    }
+    val abertas = proximasMetas()
+    abertas.getOrNull(abertas.indexOf(atual) + 1)?.let { fatos += "Depois" to it.nome }
+    return fatos
+}
+
+/** Linha de uma meta aberta. Painel (JS de #l-metas). */
+fun linhaMeta(m: Meta): String =
+    if ((m.alvo ?: 0.0) > 0) "${brl0(m.atual)} de ${brl0(m.alvo!!)} · ${m.pct}%" else "valor a definir"
+
+/** Linha de uma meta conquistada. Painel (JS de #l-conq): maior entre guardado e alvo, e o dia. */
+fun linhaConquista(m: Meta): String {
+    val valor = m.alvo?.takeIf { it > 0 }?.let { brl0(maxOf(m.atual, it)) }.orEmpty()
+    val dia = m.concluido.takeIf { it.isNotBlank() }?.let { " · " + diaMes(it) }.orEmpty()
+    return (valor + dia).removePrefix(" · ")
+}
+
+/** Situação de uma dívida. Painel (JS de #t-div). */
+fun Dados.situacaoDivida(d: Map<String, String>): String {
+    val meta = metaDaDivida(d)
+    return if (dividaQuitada(d)) {
+        "quitada" + (meta?.concluido?.takeIf { it.isNotBlank() }?.let { " em " + diaMes(it) } ?: "") + " · " + brl(meta?.alvo)
+    } else {
+        "separado " + (meta?.let { brl(it.atual) } ?: "—")
+    }
+}
+
+/** "R$ 1.234,00 (à vista até 10/12)" -> "R$ 1.234,00" (painel: tira o parêntese do Negociado). */
+fun semParenteses(s: String): String = s.replace(Regex("""\s*\(.*\)"""), "")
 
 fun Dados.metaAtual(): Meta? = proximasMetas().firstOrNull { (it.alvo ?: 0.0) > 0 }
 
@@ -154,12 +208,13 @@ fun Dados.kpiDivida(): KpiDivida {
         if (nm != null) {
             val alvo = nm.alvo ?: 0.0
             return KpiDivida(
-                "Meta de agora", "${(nm.progresso * 100).toInt()}%",
+                "Meta de agora", "${nm.pct}%",
                 "${nm.nome}: ${brl0(nm.atual)} de ${brl0(alvo)} · dívidas atrasadas já quitadas", true,
             )
         }
         val pago = dividas.sumOf { metaDaDivida(it)?.alvo ?: 0.0 }
-        return KpiDivida("Dívidas atrasadas", "Quitadas ✓", "Pago ${brl(pago)}", true)
+        val ultima = dividas.mapNotNull { metaDaDivida(it)?.concluido?.takeIf { c -> c.isNotBlank() } }.maxOrNull()
+        return KpiDivida("Dívidas atrasadas", "Quitadas ✓", "Pago ${brl(pago)}" + (ultima?.let { " em " + diaMes(it) } ?: ""), true)
     }
     val total = abertas.sumOf { numBR(it["à vista"]) ?: 0.0 }
     val guardado = abertas.sumOf { metaDaDivida(it)?.atual ?: 0.0 }

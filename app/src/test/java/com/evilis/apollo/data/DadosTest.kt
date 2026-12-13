@@ -124,6 +124,39 @@ class DadosTest {
         assertTrue(k.positivo)
     }
 
+    private fun semNbsp(s: String) = s.replace('\u00A0', ' ')
+
+    @Test fun aba_metas_igual_ao_painel() {
+        val reserva = dados.metas.first { it.nome == "Reserva R$ 1.000" }
+        val semAlvo = dados.metas.first { it.nome == "Sem alvo" }
+        val quitar = dados.metas.first { it.nome == "Quitar cartão atrasado" }
+        assertEquals(25, reserva.pct)
+        assertEquals(0, semAlvo.pct)
+        assertTrue(quitar.feita)
+        assertFalse(reserva.feita)
+        assertEquals(
+            listOf("Falta" to "R$ 750", "Prazo" to "jan/2027", "Ritmo" to "R$ 375/mês"),
+            dados.fatosMetaAtual(java.time.LocalDate.of(2026, 12, 13)).map { it.first to semNbsp(it.second) },
+        )
+        // Prazo vencido: o ritmo usa no mínimo 1 mês.
+        assertEquals(
+            "R$ 750/mês",
+            semNbsp(dados.fatosMetaAtual(java.time.LocalDate.of(2027, 3, 1)).first { it.first == "Ritmo" }.second),
+        )
+        assertEquals("R$ 250 de R$ 1.000 · 25%", semNbsp(linhaMeta(reserva)))
+        assertEquals("valor a definir", linhaMeta(semAlvo))
+        assertEquals("R$ 1.000 · 08/12", semNbsp(linhaConquista(quitar)))
+        assertEquals("quitada em 08/12 · R$ 1.000,00", semNbsp(dados.situacaoDivida(dados.dividas[0])))
+        assertEquals("R$ 2.067,48", semParenteses("R$ 2.067,48 (de R$ 6.066)"))
+        assertEquals("Pago R$ 1.000,00 em 08/12", semNbsp(dados.copy(metas = listOf(quitar)).kpiDivida().detalhe))
+    }
+
+    @Test fun datas_curtas() {
+        assertEquals("jan/2027", mesAno("2027-01"))
+        assertEquals("dez/2026", mesAno("2026-12-31"))
+        assertEquals("08/12", diaMes("2026-12-08"))
+    }
+
     @Test fun numero_em_reais() {
         assertEquals(2067.48, numBR("R$ 2.067,48 (de R$ 6.066)")!!, 0.001)
         assertEquals(1500.0, numBR("1.500")!!, 0.001)
