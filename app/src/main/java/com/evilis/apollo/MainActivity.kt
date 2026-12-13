@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -110,6 +111,8 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
     val estado by vm.estado.collectAsStateWithLifecycle()
     var aba by rememberSaveable { mutableStateOf(Aba.Visao) }
     var menuAberto by remember { mutableStateOf(false) }
+    // Guarda o estado de cada aba (filtros, rolagem) ao trocar de aba.
+    val estadoAbas = rememberSaveableStateHolder()
     var mostrarConfiguracoes by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -180,11 +183,13 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
                     )
                 }
                 when {
-                    dados != null -> when (aba) {
-                        Aba.Visao -> VisaoScreen(dados, conteudo)
-                        Aba.Orcamento -> OrcamentoScreen(dados, conteudo)
-                        Aba.Metas -> MetasScreen(dados, conteudo)
-                        Aba.Lancamentos -> LancamentosScreen(dados, conteudo)
+                    dados != null -> estadoAbas.SaveableStateProvider(aba.name) {
+                        when (aba) {
+                            Aba.Visao -> VisaoScreen(dados, conteudo)
+                            Aba.Orcamento -> OrcamentoScreen(dados, conteudo)
+                            Aba.Metas -> MetasScreen(dados, conteudo)
+                            Aba.Lancamentos -> LancamentosScreen(dados, conteudo)
+                        }
                     }
                     estado.config.token.isBlank() -> Conectar { mostrarConfiguracoes = true }
                     estado.carregando -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

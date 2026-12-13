@@ -1,5 +1,6 @@
 package com.evilis.apollo.ui
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -28,28 +30,32 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.evilis.apollo.data.Dados
+import com.evilis.apollo.data.FiltroLanc
 import com.evilis.apollo.data.TIPOS_CONSUMO
 import com.evilis.apollo.data.brl
-import com.evilis.apollo.data.dataBR
+import com.evilis.apollo.data.diaMes
+import com.evilis.apollo.data.filtrarLancamentos
+import com.evilis.apollo.data.mesesDosLancamentos
 import com.evilis.apollo.data.nomeMes
+import com.evilis.apollo.data.opcoesLanc
+import com.evilis.apollo.data.resumoLancamentos
 import com.evilis.apollo.ui.theme.Bom
 
 @Composable
 fun LancamentosScreen(dados: Dados, padding: PaddingValues) {
     var busca by rememberSaveable { mutableStateOf("") }
-    var mes by rememberSaveable { mutableStateOf("") }
-    var menuMes by rememberSaveable { mutableStateOf(false) }
+    // Como o painel, abre no mês do último lançamento (e volta para ele quando chegam dados de um mês novo).
+    var mes by rememberSaveable(dados.ultimo_lancamento) { mutableStateOf(dados.ultimo_lancamento.take(7)) }
+    var conta by rememberSaveable { mutableStateOf("") }
+    var tipo by rememberSaveable { mutableStateOf("") }
+    var categoria by rememberSaveable { mutableStateOf("") }
     var soConsumo by rememberSaveable { mutableStateOf(false) }
-    val todos = remember(dados) { dados.lancamentos.sortedByDescending { it.data } }
-    val meses = remember(dados) { todos.map { it.data.take(7) }.distinct() }
-    val filtrados = remember(todos, busca, mes, soConsumo) {
-        val b = busca.trim().lowercase()
-        todos.filter { l ->
-            (mes.isEmpty() || l.data.startsWith(mes)) &&
-                (!soConsumo || l.tipo in TIPOS_CONSUMO) &&
-                (b.isEmpty() || listOf(l.descricao, l.categoria, l.conta, l.tipo).any { it.lowercase().contains(b) })
-        }
-    }
+    val meses = remember(dados) { dados.mesesDosLancamentos() }
+    val contas = remember(dados) { dados.opcoesLanc { it.conta } }
+    val tipos = remember(dados) { dados.opcoesLanc { it.tipo } }
+    val categorias = remember(dados) { dados.opcoesLanc { it.categoria } }
+    val filtro = FiltroLanc(mes, conta, tipo, categoria, busca, soConsumo)
+    val filtrados = remember(dados, filtro) { dados.filtrarLancamentos(filtro) }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item {
@@ -61,26 +67,34 @@ fun LancamentosScreen(dados: Dados, padding: PaddingValues) {
             )
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box {
-                    OutlinedButton(onClick = { menuMes = true }) { Text(if (mes.isEmpty()) "Todos os meses" else nomeMes(mes)) }
-                    DropdownMenu(expanded = menuMes, onDismissRequest = { menuMes = false }) {
-                        DropdownMenuItem(text = { Text("Todos os meses") }, onClick = { mes = ""; menuMes = false })
-                        meses.forEach { m -> DropdownMenuItem(text = { Text(nomeMes(m)) }, onClick = { mes = m; menuMes = false }) }
-                    }
-                }
-                FilterChip(selected = soConsumo, onClick = { soConsumo = !soConsumo }, label = { Text("Só consumo") })
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Seletor("Todos os meses", mes, meses, ::nomeMes) { mes = it }
+                FilterChip(
+                    selected = soConsumo,
+                    onClick = { soConsumo = !soConsumo; if (soConsumo && tipo.isNotEmpty() && tipo !in TIPOS_CONSUMO) tipo = "" },
+                    label = { Text("Só consumo") },
+                )
+                Seletor("Todas as contas", conta, contas) { conta = it }
+                Seletor("Todos os tipos", tipo, tipos) { tipo = it; if (it.isNotEmpty() && it !in TIPOS_CONSUMO) soConsumo = false }
+                Seletor("Todas as categorias", categoria, categorias) { categoria = it }
             }
         }
         item {
-            val total = filtrados.sumOf { it.valor }
             Text(
-                "${filtrados.size} lançamentos · soma ${brl(total)}",
+                resumoLancamentos(filtrados, soConsumo),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        items(filtrados.take(500)) { l ->
+        if (filtrados.isEmpty()) {
+            item { Text("Nenhum lançamento com esses filtros.", style = MaterialTheme.typography.bodySmall) }
+        }
+        // Lista preguiçosa: só compõe o que está na tela, então mostra todos, sem o corte de 500 do painel.
+        items(filtrados, contentType = { "lanc" }) { l ->
             Column(Modifier.fillMaxWidth()) {
                 Row(Modifier.fillMaxWidth()) {
                     Text(l.descricao, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 2)
@@ -88,19 +102,29 @@ fun LancamentosScreen(dados: Dados, padding: PaddingValues) {
                         brl(l.valor),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = if (l.valor > 0) Bom else MaterialTheme.colorScheme.onSurface,
+                        color = if (l.valor < 0) MaterialTheme.colorScheme.onSurface else Bom,
                     )
                 }
                 Text(
-                    "${dataBR(l.data)} · ${l.conta} · ${l.tipo} · ${l.categoria}",
+                    "${diaMes(l.data)} · ${l.conta} · ${l.tipo} · ${l.categoria.ifBlank { "—" }}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 HorizontalDivider(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.outlineVariant)
             }
         }
-        if (filtrados.size > 500) {
-            item { Text("Mostrando os 500 mais recentes. Use a busca ou o filtro de mês para ver o resto.", style = MaterialTheme.typography.bodySmall) }
+    }
+}
+
+/** Botão com menu de opções; "" = todos. */
+@Composable
+private fun Seletor(todos: String, valor: String, opcoes: List<String>, fmt: (String) -> String = { it }, onChange: (String) -> Unit) {
+    var aberto by remember { mutableStateOf(false) }
+    Box {
+        OutlinedButton(onClick = { aberto = true }) { Text(if (valor.isEmpty()) todos else fmt(valor), maxLines = 1) }
+        DropdownMenu(expanded = aberto, onDismissRequest = { aberto = false }) {
+            DropdownMenuItem(text = { Text(todos) }, onClick = { onChange(""); aberto = false })
+            opcoes.forEach { o -> DropdownMenuItem(text = { Text(fmt(o)) }, onClick = { onChange(o); aberto = false }) }
         }
     }
 }

@@ -230,3 +230,49 @@ fun Dados.kpiDivida(): KpiDivida {
 
 /** Tipos que entram no consumo do mês (mesma regra do fin.py). */
 val TIPOS_CONSUMO = setOf("despesa", "estorno")
+
+// ---- lançamentos (painel: JS de drawLanc)
+
+/** Filtros da aba Lançamentos. Vazio = todos. */
+data class FiltroLanc(
+    val mes: String = "",
+    val conta: String = "",
+    val tipo: String = "",
+    val categoria: String = "",
+    val busca: String = "",
+    val soConsumo: Boolean = false,
+)
+
+/** Meses dos lançamentos, do mais recente ao mais antigo (painel: opções de #f-mes). */
+fun Dados.mesesDosLancamentos(): List<String> = lancamentos.map { it.data.take(7) }.distinct().sortedDescending()
+
+/** Valores distintos de um campo, em ordem alfabética pt-BR (painel: uniq). */
+fun Dados.opcoesLanc(campo: (Lancamento) -> String): List<String> {
+    val col = java.text.Collator.getInstance(LOCALE_BR)
+    return lancamentos.map(campo).filter { it.isNotBlank() }.distinct().sortedWith(col)
+}
+
+/**
+ * Painel: mesmo filtro de drawLanc (busca na descrição e na categoria; aqui também na conta, pedido da #6),
+ * mais recentes primeiro. "Só consumo" é do app: despesa e estorno, como o fin.py.
+ */
+fun Dados.filtrarLancamentos(f: FiltroLanc): List<Lancamento> {
+    val q = f.busca.trim().lowercase()
+    return lancamentos.filter { l ->
+        (f.mes.isEmpty() || l.data.startsWith(f.mes)) &&
+            (f.conta.isEmpty() || l.conta == f.conta) &&
+            (f.tipo.isEmpty() || l.tipo == f.tipo) &&
+            (f.categoria.isEmpty() || l.categoria == f.categoria) &&
+            (!f.soConsumo || l.tipo in TIPOS_CONSUMO) &&
+            (q.isEmpty() || "${l.descricao} ${l.categoria} ${l.conta}".lowercase().contains(q))
+    }.sortedByDescending { it.data }
+}
+
+/** Painel: #lanc-sub, "N lançamentos · entradas X · saídas Y (todos os tipos)". */
+fun resumoLancamentos(l: List<Lancamento>, soConsumo: Boolean = false): String {
+    val ent = l.filter { it.valor > 0 }.sumOf { it.valor }
+    val sai = l.filter { it.valor < 0 }.sumOf { it.valor }
+    return "${l.size} lançamentos · entradas ${brl(ent)} · saídas ${brl(-sai + 0.0)}" + // + 0.0: sem "-R$ 0,00"
+        if (soConsumo) " (só consumo)" else " (todos os tipos)"
+}
+

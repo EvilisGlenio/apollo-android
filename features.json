@@ -64,7 +64,7 @@
         "buscar 'mercado' com dez/26 mostra só esses lançamentos e a soma certa"
       ],
       "issue": 6,
-      "passes": false
+      "passes": true
     },
     {
       "id": "ui-testes",
