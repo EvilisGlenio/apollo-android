@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-13 — Ícone (#11)
+- Feito: ícone adaptativo próprio no lugar do robô do template: fundo azul da marca (#1240E0) e, em branco, o sol (Apolo) com três barras subindo. Tudo dentro da zona segura de 66dp. O mesmo desenho serve de ícone monocromático (ícones tematizados do Android 13+). Nome no launcher continua "Apollo".
+- Estado: conferência no aparelho pendente.
+- Próximo: conferir no emulador (launcher claro, escuro e com ícones tematizados).
+
 ## 2026-12-13 — Futuro (#9), parte 2: tela
 - Feito: aba Futuro no item Mais, só leitura: chamada (verde se o dinheiro dura, vermelho se acaba), gráfico em Canvas com patrimônio, investido e caminho ideal tracejado, linha da aposentadoria, marcadores dos projetos ligados e as vistas 10 anos / 20 anos / Até aposentar / Tudo; valores do Futuro.md; projetos por prioridade com "Cabe"/"Falta" e "desligado". Teste de UI com hoje = dez/2026.
 - Estado: PR 23 (empilhado sobre o 22). Conferido no emulador contra a aba Futuro do painel: chamada (R$ 1.056.409, R$ 1.058/mês, acaba aos 68, faltam R$ 978/mês), gráfico de 30 a 95 anos com a linha da aposentadoria aos 65, vista 10 anos (30 a 40, sem a linha), valores do Futuro.md e as três colunas de projetos ("Falta ~R$ 2.651", "desligado") batem; 9 testes de UI passando. O chip "Tudo" ficava cortado na borda: a fileira de chips agora quebra linha (FlowRow). futuro passes:true.

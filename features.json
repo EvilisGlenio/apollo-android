@@ -121,7 +121,8 @@
       "categoria": "app",
       "descricao": "Ícone e nome próprios do Apollo no launcher",
       "passos": [
-        "o ícone novo aparece no aparelho"
+        "o ícone novo aparece no aparelho",
+        "o ícone tematizado (monocromático) aparece com o tema do sistema"
       ],
       "issue": 11,
       "passes": false
