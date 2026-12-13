@@ -11,19 +11,19 @@
     <!-- sol -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M41,36m-6.5,0a6.5,6.5 0,1 1,13 0a6.5,6.5 0,1 1,-13 0" />
+        android:pathData="M42,36m-6.5,0a6.5,6.5 0,1 1,13 0a6.5,6.5 0,1 1,-13 0" />
     <!-- barras: crescem da esquerda para a direita -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M33,61a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v11h-10z" />
+        android:pathData="M34,61a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v11h-10z" />
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M48,52a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v20h-10z" />
+        android:pathData="M49,52a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v20h-10z" />
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M63,43a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v29h-10z" />
+        android:pathData="M64,43a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v29h-10z" />
     <!-- chão -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M36.5,75h33a1.5,1.5 0,0 1,0 3h-33a1.5,1.5 0,0 1,0 -3z" />
+        android:pathData="M37.5,75h33a1.5,1.5 0,0 1,0 3h-33a1.5,1.5 0,0 1,0 -3z" />
 </vector>
