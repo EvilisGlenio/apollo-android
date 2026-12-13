@@ -58,6 +58,10 @@ class FuturoTest {
         assertEquals("Cabe: nessa data vocês terão ~R$ 9.799", semNbsp(viagem.situacao))
         assertTrue(viagem.cabe)
         assertEquals("Falta ~R$ 76.738 nessa data", semNbsp(cols[2].itens.single().situacao))
+        // Marcadores: só os ligados (a reforma está desligada), dentro da vista.
+        assertEquals(listOf(24336, 24360, 24365), dados.marcadores(hoje, hoje + 600).sorted())
+        assertEquals(listOf(24336), dados.marcadores(hoje, 24350))
+        assertEquals(50, dados.perfil().idadeEm(hoje, hoje + 120))
         assertEquals(listOf(24336, 24360), dados.ocorrencias().filter { it.projeto.nome == "Viagem à praia" }.map { it.mes })
     }
 

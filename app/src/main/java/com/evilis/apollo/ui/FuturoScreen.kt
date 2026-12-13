@@ -39,7 +39,8 @@ import com.evilis.apollo.data.colunasProjetos
 import com.evilis.apollo.data.indiceDe
 import com.evilis.apollo.data.limiteVista
 import com.evilis.apollo.data.numJs
-import com.evilis.apollo.data.ocorrencias
+import com.evilis.apollo.data.idadeEm
+import com.evilis.apollo.data.marcadores
 import com.evilis.apollo.data.perfil
 import com.evilis.apollo.data.simularFuturo
 import com.evilis.apollo.ui.theme.Bom
@@ -79,14 +80,14 @@ fun FuturoScreen(dados: Dados, padding: PaddingValues, hoje: Int = indiceDe(Loca
                     }
                 }
                 val lim = limiteVista(vista, hoje, sim)
-                val marcas = dados.ocorrencias().filter { it.projeto.ativo && it.mes in hoje..lim }.map { it.mes }
+                val marcas = dados.marcadores(hoje, lim)
+                if (sim.aposentadoria <= lim) {
+                    Text("┆ aposentadoria · ${numJs(perfil.apos)} anos", style = MaterialTheme.typography.labelSmall, color = fraco)
+                }
                 GraficoFuturo(sim.pontos.filter { it.mes <= lim }, ideal.pontos.filter { it.mes <= lim }, hoje, lim, sim.aposentadoria, marcas)
                 Row(Modifier.fillMaxWidth()) {
                     Text("${numJs(perfil.idade)} anos", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = fraco)
-                    if (sim.aposentadoria <= lim) {
-                        Text("aposentadoria · ${numJs(perfil.apos)} anos", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = fraco)
-                    }
-                    Text(numJs(Math.floor(perfil.idade + (lim - hoje) / 12.0)) + " anos", style = MaterialTheme.typography.labelSmall, color = fraco)
+                    Text("${perfil.idadeEm(hoje, lim)} anos", style = MaterialTheme.typography.labelSmall, color = fraco)
                 }
                 Legenda(Reserva, "Patrimônio projetado")
                 Legenda(Renda, "Do nosso bolso (investido)")

@@ -105,7 +105,7 @@ fun Dados.chamadaFuturo(hoje: Int): Chamada {
     val principal = "Para se aposentar aos ${numJs(p.apos)} com ${brl0(p.renda)} por mês, vocês precisam juntar " +
         "${brl0(s.preciso)} (em dinheiro de hoje) e investir ${brl0(need)}/mês."
     val situacao = if (s.acaba == null) "Com ${brl0(p.aporte)}/mês vocês chegam lá: o dinheiro dura até os ${numJs(p.ate)}."
-    else "Com ${brl0(p.aporte)}/mês, o dinheiro acaba aos ${floor(p.idade + (s.acaba - hoje) / 12.0).toInt()} anos. " +
+    else "Com ${brl0(p.aporte)}/mês, o dinheiro acaba aos ${p.idadeEm(hoje, s.acaba)} anos. " +
         "Faltam ${brl0(max(need - p.aporte, 0.0))}/mês."
     return Chamada(principal, situacao, s.acaba == null)
 }
@@ -119,6 +119,12 @@ fun limiteVista(v: VistaFuturo, hoje: Int, s: SimFuturo): Int = when (v) {
     VistaFuturo.Apos -> s.aposentadoria + 12
     VistaFuturo.Tudo -> s.fim
 }
+
+/** Meses dos marcadores: só projetos ligados, de hoje até o fim da vista (painel: o.p.ativo && o.m >= M0 && o.m <= lim). */
+fun Dados.marcadores(hoje: Int, lim: Int): List<Int> = ocorrencias().filter { it.projeto.ativo && it.mes in hoje..lim }.map { it.mes }
+
+/** Idade inteira num mês (painel: Math.floor(idadeEm(m))). */
+fun Perfil.idadeEm(hoje: Int, m: Int): Int = floor(idade + (m - hoje) / 12.0).toInt()
 
 val PRIORIDADES = listOf("essencial" to "Essencial", "desejo" to "Desejo", "sonho" to "Sonho")
 
