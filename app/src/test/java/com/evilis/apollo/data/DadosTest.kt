@@ -171,6 +171,32 @@ class DadosTest {
         assertEquals("27-01", mesAno("27-01"))
     }
 
+    private val comLanc = dados.copy(lancamentos = listOf(
+        Lancamento("2026-11-30", "Conta A", -10.0, "despesa", "mercado", "Feira"),
+        Lancamento("2026-12-01", "Conta A", -45.9, "despesa", "mercado", "Mercadinho"),
+        Lancamento("2026-12-03", "Conta B", 5.0, "estorno", "mercado", "Devolução"),
+        Lancamento("2026-12-05", "Conta A", 4000.0, "receita", "salário CLT", "Salário"),
+        Lancamento("2026-12-06", "Conta B", -100.0, "transferencia", "", "Pix para Conta A"),
+        Lancamento("2026-12-07", "Conta B", -20.0, "despesa", "lazer", "Cinema"),
+    ))
+
+    @Test fun lancamentos_igual_ao_painel() {
+        val merc = comLanc.filtrarLancamentos(FiltroLanc(mes = "2026-12", busca = " Mercado "))
+        assertEquals(listOf("Devolução", "Mercadinho"), merc.map { it.descricao })
+        assertEquals("2 lançamentos · entradas R$ 5,00 · saídas R$ 45,90 (todos os tipos)", semNbsp(resumoLancamentos(merc)))
+        // Busca também na conta (pedido da #6) e filtros exatos de conta, tipo e categoria.
+        assertEquals(3, comLanc.filtrarLancamentos(FiltroLanc(mes = "2026-12", busca = "conta b")).size)
+        assertEquals(listOf("Cinema"), comLanc.filtrarLancamentos(FiltroLanc(conta = "Conta B", tipo = "despesa")).map { it.descricao })
+        assertEquals(3, comLanc.filtrarLancamentos(FiltroLanc(categoria = "mercado")).size)
+        val consumo = comLanc.filtrarLancamentos(FiltroLanc(mes = "2026-12", soConsumo = true))
+        assertEquals(listOf("Cinema", "Devolução", "Mercadinho"), consumo.map { it.descricao })
+        assertTrue(resumoLancamentos(consumo, soConsumo = true).endsWith("(só consumo)"))
+        assertEquals(listOf("2026-12", "2026-11"), comLanc.mesesDosLancamentos())
+        assertEquals(listOf("Conta A", "Conta B"), comLanc.opcoesLanc { it.conta })
+        assertEquals(listOf("lazer", "mercado", "salário CLT"), comLanc.opcoesLanc { it.categoria })
+        assertEquals("0 lançamentos · entradas R$ 0,00 · saídas R$ 0,00 (todos os tipos)", semNbsp(resumoLancamentos(emptyList())))
+    }
+
     @Test fun numero_em_reais() {
         assertEquals(1234.56, numBR("R$ 1.234,56 (de R$ 5.000)")!!, 0.001)
         assertEquals(1500.0, numBR("1.500")!!, 0.001)

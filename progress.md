@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-13 — Lançamentos (#6)
+- Feito: aba Lançamentos portada do JS do painel (drawLanc) para Calculos.kt: abre no mês do último lançamento, filtros de mês, conta, tipo e categoria (ordem pt-BR), busca em descrição, categoria e conta, "Só consumo" (despesa e estorno), mais recentes primeiro e resumo "N lançamentos · entradas · saídas". Sem o corte de 500: a lista é preguiçosa. Testes no DadosTest.
+- Estado: CI e conferência no emulador pendentes.
+- Próximo: conferir no emulador ("mercado" em dez/26 contra o painel); depois #7 (testes de UI).
+
 ## 2026-12-13 — Metas (#5)
 - Feito: aba Metas portada do JS do painel (#meta-hero, #l-metas, #l-conq, #t-div) para Calculos.kt: percentual com Math.round, meta feita só pelo status "conclu…", hero com Falta/Prazo/Ritmo/Depois, linhas "atual de alvo · N%" ou "valor a definir", conquistadas com valor e dia e subtítulo "N de M metas", dívidas com Venceu, Negociado sem parêntese e "quitada em dd/mm · valor". Testes no DadosTest.
 - Estado: PR 16, CI verde. Conferido no emulador contra a aba Metas do painel: hero (pct, Falta, Prazo, Ritmo, Depois), próximas metas na ordem, conquistadas "N de M metas" na ordem, dívidas quitadas em verde e o 41% da Visão geral batem. metas passes:true. O fixture tinha a dívida com valores reais; trocados por inventados.
