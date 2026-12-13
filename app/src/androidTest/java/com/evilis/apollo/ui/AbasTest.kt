@@ -99,5 +99,13 @@ class AbasTest {
         ver("daqui a 4 anos")
         ver("Cortar R$ 100 por mês (um delivery por semana, mais ou menos) adianta a meta em 1 ano.")
         ver("80%")
+        ver("R$ 150")
+        ver("Reserva de 3 meses (R$ 3.000)")
+        ver("Rendimento estimado da carteira: 0,5% ao mês. Valores do Planos.md e da Previsão.")
+    }
+
+    @Test fun planos_sem_plano_nao_quebra() {
+        abrir { PlanosScreen(dados.copy(plano = com.evilis.apollo.data.Plano(), arca = emptyList()), PaddingValues(), hoje = 2026 * 12 + 11) }
+        ver("Começar a investir")
     }
 }
