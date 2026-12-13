@@ -2,8 +2,8 @@
 
 ## 2026-12-13 — Lançamentos (#6)
 - Feito: aba Lançamentos portada do JS do painel (drawLanc) para Calculos.kt: abre no mês do último lançamento, filtros de mês, conta, tipo e categoria (ordem pt-BR), busca em descrição, categoria e conta, "Só consumo" (despesa e estorno), mais recentes primeiro e resumo "N lançamentos · entradas · saídas". Sem o corte de 500: a lista é preguiçosa. Testes no DadosTest.
-- Estado: CI e conferência no emulador pendentes.
-- Próximo: conferir no emulador ("mercado" em dez/26 contra o painel); depois #7 (testes de UI).
+- Estado: PR 17, CI verde. Conferido no emulador contra o painel: abertura em dez/26, busca "mercado", todos os meses (933, último 07/07), só consumo (entradas − saídas = consumo da Visão geral) e listas em ordem pt-BR batem. lancamentos passes:true. A rolagem com 933 itens não trava, mas engasga no emulador com build debug (~80% dos quadros atrasados): falta conferir num celular de verdade, por isso a #6 continua aberta. Trocar de aba zerava os filtros: agora cada aba guarda o estado (rememberSaveableStateHolder no MainActivity). Há lançamento com data depois do ultimo_lancamento (14/12 com topo "até 10/12"): vem do dados.json, o painel mostra igual.
+- Próximo: Evilis confere a rolagem no celular; depois #7 (testes de UI).
 
 ## 2026-12-13 — Metas (#5)
 - Feito: aba Metas portada do JS do painel (#meta-hero, #l-metas, #l-conq, #t-div) para Calculos.kt: percentual com Math.round, meta feita só pelo status "conclu…", hero com Falta/Prazo/Ritmo/Depois, linhas "atual de alvo · N%" ou "valor a definir", conquistadas com valor e dia e subtítulo "N de M metas", dívidas com Venceu, Negociado sem parêntese e "quitada em dd/mm · valor". Testes no DadosTest.
