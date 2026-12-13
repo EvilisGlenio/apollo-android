@@ -147,18 +147,32 @@ class DadosTest {
         assertEquals("valor a definir", linhaMeta(semAlvo))
         assertEquals("R$ 1.000 · 08/12", semNbsp(linhaConquista(quitar)))
         assertEquals("quitada em 08/12 · R$ 1.000,00", semNbsp(dados.situacaoDivida(dados.dividas[0])))
-        assertEquals("R$ 2.067,48", semParenteses("R$ 2.067,48 (de R$ 6.066)"))
+        assertEquals("R$ 1.234,56", semParenteses("R$ 1.234,56 (de R$ 5.000)"))
         assertEquals("Pago R$ 1.000,00 em 08/12", semNbsp(dados.copy(metas = listOf(quitar)).kpiDivida().detalhe))
+    }
+
+    @Test fun percentual_e_situacao_da_divida() {
+        val base = dados.metas.first { it.nome == "Reserva R$ 1.000" }
+        assertEquals(13, base.copy(atual = 125.0).pct) // 12,5% -> 13, como Math.round
+        assertEquals(100, base.copy(atual = 1500.0).pct)
+        // Meta ligada em aberto: dívida não quitada mostra o separado.
+        val aberta = dados.copy(metas = dados.metas.map { if (it.nome == "Quitar cartão atrasado") it.copy(status = "em andamento", concluido = "", atual = 300.0) else it })
+        assertEquals("separado R$ 300,00", semNbsp(aberta.situacaoDivida(aberta.dividas[0])))
+        assertEquals("separado —", dados.situacaoDivida(mapOf("dívida" to "X", "metas" to "Nenhuma")))
+        // Ritmo arredonda meio para cima, como o Intl do painel.
+        assertEquals("R$ 3", semNbsp(brl0(2.5)))
     }
 
     @Test fun datas_curtas() {
         assertEquals("jan/2027", mesAno("2027-01"))
         assertEquals("dez/2026", mesAno("2026-12-31"))
         assertEquals("08/12", diaMes("2026-12-08"))
+        assertEquals("2027-13", mesAno("2027-13"))
+        assertEquals("27-01", mesAno("27-01"))
     }
 
     @Test fun numero_em_reais() {
-        assertEquals(2067.48, numBR("R$ 2.067,48 (de R$ 6.066)")!!, 0.001)
+        assertEquals(1234.56, numBR("R$ 1.234,56 (de R$ 5.000)")!!, 0.001)
         assertEquals(1500.0, numBR("1.500")!!, 0.001)
         assertNull(numBR(""))
     }

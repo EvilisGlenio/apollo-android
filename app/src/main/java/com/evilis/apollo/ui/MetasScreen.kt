@@ -69,14 +69,12 @@ fun MetasScreen(dados: Dados, padding: PaddingValues) {
         } else {
             items(proximas, key = { "p-" + it.nome }) { CartaoMeta(it) }
         }
-        if (conquistadas.isNotEmpty()) {
-            item { TituloCartao("Conquistadas", "${conquistadas.size} de ${dados.metas.size} metas") }
-            items(conquistadas, key = { "c-" + it.nome }) { m ->
-                Cartao {
-                    Text("✓  " + m.nome, color = Bom, fontWeight = FontWeight.SemiBold)
-                    linhaConquista(m).takeIf { it.isNotBlank() }?.let {
-                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+        item { TituloCartao("Conquistadas", "${conquistadas.size} de ${dados.metas.size} metas") }
+        items(conquistadas, key = { "c-" + it.nome }) { m ->
+            Cartao {
+                Text("✓  " + m.nome, color = Bom, fontWeight = FontWeight.SemiBold)
+                linhaConquista(m).takeIf { it.isNotBlank() }?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

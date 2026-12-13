@@ -14,7 +14,9 @@ private val MESES_LONGOS = listOf(
 
 fun brl(v: Double?): String = if (v == null) "?" else NumberFormat.getCurrencyInstance(LOCALE_BR).format(v)
 
-fun brl0(v: Double): String = NumberFormat.getCurrencyInstance(LOCALE_BR).apply { maximumFractionDigits = 0 }.format(v)
+/** Sem centavos, arredondando meio para cima como o Intl do painel (o Java arredonda HALF_EVEN). */
+fun brl0(v: Double): String = NumberFormat.getCurrencyInstance(LOCALE_BR)
+    .apply { maximumFractionDigits = 0; roundingMode = java.math.RoundingMode.HALF_UP }.format(v)
 
 /** "2026-12" -> "dez/26" */
 fun nomeMes(mes: String): String {
@@ -143,8 +145,9 @@ fun Dados.proximasMetas(): List<Meta> = metas.filter { !it.feita }.sortedWith(co
 /** "2026-12" ou "2026-12-31" -> "dez/2026" (painel: fm). */
 fun mesAno(data: String): String {
     val p = data.split('-')
-    val m = p.getOrNull(1)?.toIntOrNull() ?: return data
-    return nomeMes("${p[0]}-%02d".format(m)).substringBefore('/') + "/" + p[0]
+    val m = p.getOrNull(1)?.toIntOrNull()?.takeIf { it in 1..12 } ?: return data
+    if (p[0].length != 4) return data
+    return MESES[m - 1] + "/" + p[0]
 }
 
 /** "2026-12-08" -> "08/12" (painel: fd). */
@@ -180,7 +183,7 @@ fun linhaMeta(m: Meta): String =
 fun linhaConquista(m: Meta): String {
     val valor = m.alvo?.takeIf { it > 0 }?.let { brl0(maxOf(m.atual, it)) }.orEmpty()
     val dia = m.concluido.takeIf { it.isNotBlank() }?.let { " · " + diaMes(it) }.orEmpty()
-    return (valor + dia).removePrefix(" · ")
+    return (valor + dia).removePrefix(" · ") // o painel deixa " · dd/mm" quando não há alvo; aqui sem o separador solto
 }
 
 /** Situação de uma dívida. Painel (JS de #t-div). */
@@ -201,6 +204,7 @@ fun Dados.metaAtual(): Meta? = proximasMetas().firstOrNull { (it.alvo ?: 0.0) > 
 /** O cartão de dívida da visão geral, com a mesma lógica do painel web. */
 data class KpiDivida(val rotulo: String, val valor: String, val detalhe: String, val positivo: Boolean)
 
+/** Painel: JS de #k-divida (Meta de agora com Math.round; "Pago … em dd/mm" da última conclusão). */
 fun Dados.kpiDivida(): KpiDivida {
     val abertas = dividas.filterNot { dividaQuitada(it) }
     if (dividas.isNotEmpty() && abertas.isEmpty()) {

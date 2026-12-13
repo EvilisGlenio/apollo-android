@@ -89,7 +89,6 @@ data class Meta(
 
     /** Percentual inteiro como o painel: Math.round(min(atual / alvo, 1) * 100). */
     val pct: Int get() = alvo?.takeIf { it > 0 }?.let { Math.round(minOf(atual / it, 1.0) * 100).toInt() } ?: 0
-    val progresso: Float get() = alvo?.takeIf { it > 0 }?.let { (atual / it).coerceIn(0.0, 1.0).toFloat() } ?: 0f
 }
 
 data class Lancamento(
