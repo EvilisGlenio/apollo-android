@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-13 — Orçamento (#4)
+- Feito: aba Orçamento portada do JS do painel (drawTetos/drawCat) para Calculos.kt: meses do seletor a partir de nov/26, nota "Total: … no teto (transição|pós-bolsa). Vermelho = acima do teto.", botão "Mostrar N categorias ainda sem gasto" e "Para onde vai o dinheiro" como média mensal dos meses completos (top 10 + "outras (N)"), antes era a parte do mês escolhido. Testes no DadosTest.
+- Estado: conferido no emulador em dez/26 contra o painel: mês, nota do total, 20 categorias com gasto/teto e vermelho, zerados e "Para onde vai o dinheiro" batem. Segundo teto (abr/2027) coberto em teste. orcamento passes:true. Chip dos zerados foi para a linha de baixo (quebrava em duas linhas ao lado do botão).
+- Próximo: #5 (Metas).
+
 ## 2026-12-13 — Visão geral (#3)
 - Feito: painel web gerado do mesmo dados.json (9dca463) e comparado com o app no emulador: frase do mês, dinheiro nas contas, renda, consumo, sobra e meta de agora batem; saldos e a receber também. Legendas alinhadas ao painel: "N contas com saldo", "N pendentes · M feitas" nas tarefas e a nota do gráfico (sobra do mês, * mês em andamento), com testes no DadosTest.
 - Estado: build desta branch conferida no emulador: frase, legendas, gráfico ago/26 a dez/26* com sobra colorida e nota, tarefas, tema claro e escuro (modo escuro do sistema). visao-geral passes:true. Ressalva: no escuro o verde/vermelho da sobra tem contraste ~3,9:1 (já era assim).

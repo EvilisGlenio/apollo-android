@@ -57,11 +57,6 @@ fun Dados.resumoTarefas(): String {
     return "${tarefas.size - feitas} pendentes · $feitas feitas"
 }
 
-private val NOMES_MES_LONGO = listOf(
-    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
-)
-
 private fun Meta.concluidaPeloStatus(): Boolean = Regex("conclu", RegexOption.IGNORE_CASE).containsMatchIn(status)
 
 /**
@@ -72,7 +67,7 @@ private fun Meta.concluidaPeloStatus(): Boolean = Regex("conclu", RegexOption.IG
 fun Dados.fraseDoMes(): String? {
     val ultimo = mesesComRenda().lastOrNull() ?: return null
     val sobra = ultimo.renda - ultimo.consumo
-    val nome = NOMES_MES_LONGO[ultimo.mes.substring(5, 7).toInt() - 1]
+    val nome = nomeMesLongo(ultimo.mes)
     val sb = StringBuilder()
     sb.append(nome).append(if (mesParcial(ultimo.mes)) " até agora: " else ": ")
     sb.append(if (sobra >= 0) "sobraram " else "faltaram ").append(brl0(kotlin.math.abs(sobra)))
@@ -101,6 +96,43 @@ fun Dados.tetosDoMes(mes: String): List<LinhaTeto> {
     return (tetos.keys + r.cat.keys).distinct()
         .map { c -> LinhaTeto(c, r.cat[c] ?: 0.0, tetos[c]?.getOrNull(fase)) }
         .sortedWith(compareByDescending<LinhaTeto> { it.gasto }.thenByDescending { it.teto ?: 0.0 })
+}
+
+/** Meses do seletor do Orçamento. Painel (dashboard.py, JS de #sel-mes): de nov/2026 em diante, o mais novo primeiro. */
+fun Dados.mesesDoOrcamento(): List<String> = resumo.map { it.mes }.filter { it >= "2026-11" }.reversed()
+
+/** Nota sob os tetos. Painel (dashboard.py, JS de drawTetos): total gasto × soma dos tetos definidos. */
+fun notaOrcamento(linhas: List<LinhaTeto>, mes: String): String {
+    val gasto = linhas.sumOf { it.gasto }
+    val teto = linhas.sumOf { it.teto ?: 0.0 }
+    val fase = if (faseTeto(mes) == 1) "pós-bolsa" else "transição"
+    return "Total: ${brl(gasto)} de ${brl(teto)} no teto ($fase). Vermelho = acima do teto."
+}
+
+/** Botão das categorias zeradas. Painel (dashboard.py, JS de drawTetos). */
+fun textoZerados(quantas: Int, mostrando: Boolean): String =
+    if (mostrando) "Esconder categorias sem gasto" else "Mostrar $quantas categorias ainda sem gasto"
+
+data class MediaCategoria(val categoria: String, val media: Double, val outras: Boolean = false)
+data class MediasCategorias(val itens: List<MediaCategoria>, val subtitulo: String)
+
+/**
+ * "Para onde vai o dinheiro". Painel (dashboard.py, JS de drawCat): média mensal por categoria nos meses
+ * completos com renda, as 10 maiores e o resto somado em "outras (N)".
+ */
+fun Dados.mediasPorCategoria(): MediasCategorias? {
+    val completos = mesesComRenda().filterNot { mesParcial(it.mes) }
+    if (completos.isEmpty()) return null
+    val soma = linkedMapOf<String, Double>()
+    completos.forEach { r -> r.cat.forEach { (c, v) -> soma[c] = (soma[c] ?: 0.0) + v } }
+    val lista = soma.map { (c, v) -> MediaCategoria(c, v / completos.size) }.filter { it.media > 0 }.sortedByDescending { it.media }
+    if (lista.isEmpty()) return null
+    val total = lista.sumOf { it.media }
+    val itens = lista.take(10).toMutableList()
+    val resto = lista.drop(10).sumOf { it.media }
+    if (resto > 0) itens += MediaCategoria("outras (${lista.size - 10})", resto, outras = true)
+    val sub = "Média mensal de ${nomeMes(completos.first().mes)} a ${nomeMes(completos.last().mes)}: ${brl0(total)}"
+    return MediasCategorias(itens, sub)
 }
 
 fun Dados.metaDaDivida(d: Map<String, String>): Meta? = metas.firstOrNull { it.nome == d["metas"].orEmpty().trim() }
