@@ -181,6 +181,8 @@ fun Plano.notaCortes(hoje: Int): String {
     val sim = simular(hoje)
     val q1 = sim.quando(alvo1) ?: (sim.ini + 60)
     val q100 = simular(hoje, 100.0).quando(alvo1) ?: return ""
+    // Sem ganho (ex.: plano sem carteira, q1 é só o "início + 60" do painel), sem nota; o painel escreveria tempo negativo.
+    if (q100 >= q1) return ""
     return "Cortar R$ 100 por mês (um delivery por semana, mais ou menos) adianta a meta em ${anos(q1 - q100)}."
 }
 
