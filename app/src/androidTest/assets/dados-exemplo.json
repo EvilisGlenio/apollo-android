@@ -1,0 +1,24 @@
+{"versao": 1, "gerado": "11/12/2026 22:59", "ultimo_lancamento": "2026-12-10", "conferencia": "Conta A em 2026-12-10",
+ "resumo": [
+  {"mes": "2026-10", "renda": 0.0, "consumo": 120.0, "cat": {"mercado": 120.0}, "n": 3},
+  {"mes": "2026-11", "renda": 5000.0, "consumo": 3200.5, "cat": {"mercado": 350.0, "energia": 150.0, "lazer": 0.0}, "n": 40},
+  {"mes": "2026-12", "renda": 4000.0, "consumo": 1000.0, "cat": {"mercado": 200.0, "categoria nova": 30.0}, "n": 12}
+ ],
+ "tetos": {"mercado": [300.0, 250.0], "energia": [175.0, 170.0], "lazer": [60.0, 40.0]},
+ "saldos": [
+  {"conta": "Conta A", "saldo": 169.09, "texto": "R$ 169,09", "obs": "extrato"},
+  {"conta": "Conta B", "saldo": null, "texto": "?", "obs": ""},
+  {"conta": "Conta C", "saldo": 30.91, "texto": "~R$ 30,91", "obs": ""}
+ ],
+ "tarefas": [{"feita": true, "texto": "Feita"}, {"feita": false, "texto": "Pendente"}],
+ "receber": ["R$ 400: Fulano"],
+ "metas": [
+  {"nome": "Quitar cartão atrasado", "status": "concluído", "alvo": 1000.0, "atual": 1000.0, "prazo": "", "concluido": "2026-12-08", "ordem": 1.0},
+  {"nome": "Reserva R$ 1.000", "status": "em andamento", "alvo": 1000.0, "atual": 250.0, "prazo": "2027-01", "concluido": "", "ordem": 3.0},
+  {"nome": "Sem alvo", "status": "", "alvo": null, "atual": 0.0, "prazo": "", "concluido": "", "ordem": 2.0}
+ ],
+ "plano": {"reserva": 5100.0}, "futuro": {"perfil": {}, "projetos": []}, "arca": [],
+ "dividas": [{"dívida": "Cartão de crédito", "vencida em": "2024-01-20", "à vista": "R$ 1.234,56 (de R$ 5.000)", "metas": "Quitar cartão atrasado"}],
+ "planejados": [{"Prioridade": "P1", "Item": "Porta"}],
+ "lanc": [["2026-12-01", "Conta A", -45.9, "despesa", "mercado", "Mercadinho"], ["2026-12-05", "Conta A", 4000.0, "receita", "salário CLT", "Salário"]]
+}

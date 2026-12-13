@@ -1,0 +1,84 @@
+package com.evilis.apollo.ui
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.evilis.apollo.data.Dados
+import com.evilis.apollo.ui.theme.ApolloTheme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * Testes de UI das quatro abas com o dados-exemplo.json (dados inventados), sem rede.
+ * Cada aba confere pelo menos um número calculado. O mesmo arquivo está em src/test/resources
+ * (o FixtureTest garante que os dois são iguais).
+ */
+@RunWith(AndroidJUnit4::class)
+class AbasTest {
+    @get:Rule val regra = createComposeRule()
+
+    private val dados: Dados = Dados.ler(
+        InstrumentationRegistry.getInstrumentation().context.assets
+            .open("dados-exemplo.json").bufferedReader(Charsets.UTF_8).use { it.readText() },
+    )
+
+    private fun abrir(tela: @androidx.compose.runtime.Composable () -> Unit) =
+        regra.setContent { ApolloTheme(darkTheme = false) { tela() } }
+
+    /** Texto exato, ignorando o espaço inseparável que o formatador de moeda usa. */
+    private fun texto(esperado: String) = SemanticsMatcher("texto = $esperado") { no ->
+        no.config.getOrNull(SemanticsProperties.Text).orEmpty()
+            .any { normalizar(it.text) == esperado }
+    }
+
+    private fun normalizar(s: String) = s.replace('\u00A0', ' ').replace('\u202F', ' ')
+
+    /** Rola a lista até o texto e confere que ele aparece. */
+    private fun ver(esperado: String) {
+        regra.onNode(hasScrollToIndexAction()).performScrollToNode(texto(esperado))
+        regra.onNode(texto(esperado)).assertIsDisplayed()
+    }
+
+    @Test fun visao_geral_mostra_caixa_e_frase_do_mes() {
+        abrir { VisaoScreen(dados, PaddingValues()) }
+        ver("R$ 200,00")
+        ver(
+            "Dezembro até agora: sobraram R$ 3.000 (renda R$ 4.000 − consumo R$ 1.000). " +
+                "Dívidas atrasadas quitadas. Próxima meta: Reserva R$ 1.000.",
+        )
+        ver("25%")
+    }
+
+    @Test fun orcamento_mostra_total_do_mes() {
+        abrir { OrcamentoScreen(dados, PaddingValues()) }
+        ver("Total: R$ 230,00 de R$ 535,00 no teto (transição). Vermelho = acima do teto.")
+    }
+
+    @Test fun metas_mostra_percentual_e_conquistas() {
+        abrir { MetasScreen(dados, PaddingValues()) }
+        ver("25%")
+        ver("R$ 250 de R$ 1.000")
+        ver("R$ 1.000 · 08/12")
+    }
+
+    @Test fun lancamentos_abre_no_ultimo_mes_e_busca() {
+        abrir { LancamentosScreen(dados, PaddingValues()) }
+        ver("2 lançamentos · entradas R$ 4.000,00 · saídas R$ 45,90 (todos os tipos)")
+        regra.onNode(hasSetTextAction()).performTextInput("mercado")
+        ver("1 lançamentos · entradas R$ 0,00 · saídas R$ 45,90 (todos os tipos)")
+        regra.onNodeWithText("Só consumo").performClick()
+        ver("1 lançamentos · entradas R$ 0,00 · saídas R$ 45,90 (só consumo)")
+    }
+}

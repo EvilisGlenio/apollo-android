@@ -21,8 +21,8 @@ Antes de entregar (igual ao CI): `bash init.sh` verde.
 - Push e PR só quando o Evilis pedir. Merge é sempre dele.
 
 ## Comandos
-- `bash init.sh`: build debug + testes de unidade. `bash init.sh stop`: para o daemon do Gradle.
-- `./gradlew connectedDebugAndroidTest`: testes de UI no emulador.
+- `bash init.sh`: build debug, compila os testes de UI e roda os testes de unidade. `bash init.sh stop`: para o daemon do Gradle.
+- `./gradlew connectedDebugAndroidTest`: testes de UI no emulador. Atenção: no fim ele desinstala o app, e o token salvo vai junto; no emulador com token, instale por cima (installDebug + installDebugAndroidTest) e rode com `adb shell am instrument -w com.evilis.apollo.test/androidx.test.runner.AndroidJUnitRunner`.
 - `./gradlew installDebug`: instala no aparelho/emulador conectado.
 
 ## Estrutura
