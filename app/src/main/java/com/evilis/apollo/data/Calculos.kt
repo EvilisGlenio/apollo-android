@@ -44,18 +44,49 @@ fun Dados.mesParcial(mes: String): Boolean = ultimo_lancamento.startsWith(mes)
 /** Soma dos saldos do Home.md (os com ~ são estimativa). */
 fun Dados.caixa(): Double = saldos.mapNotNull { it.saldo }.sum()
 
-/** Legenda do KPI "Dinheiro nas contas", igual ao painel: conta só os saldos positivos. */
+/** Legenda do KPI "Dinheiro nas contas". Painel (dashboard.py, JS de #k-saldo): conta só saldos > 0. */
 fun Dados.detalheCaixa(): String {
     val positivas = saldos.filter { (it.saldo ?: 0.0) > 0 }
     return if (positivas.isEmpty()) "Soma dos saldos do Home.md (os com ~ são estimativa)"
     else "${positivas.size} contas com saldo · valores com ~ são estimativa"
 }
 
-/** Cabeçalho das tarefas, igual ao painel: "N pendentes · M feitas". */
+/** Cabeçalho das tarefas. Painel (dashboard.py, JS de #tarefas .hd): "N pendentes · M feitas". */
 fun Dados.resumoTarefas(): String {
     val feitas = tarefas.count { it.feita }
     return "${tarefas.size - feitas} pendentes · $feitas feitas"
 }
+
+private val NOMES_MES_LONGO = listOf(
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
+)
+
+private fun Meta.concluidaPeloStatus(): Boolean = Regex("conclu", RegexOption.IGNORE_CASE).containsMatchIn(status)
+
+/**
+ * Frase do topo da Visão geral. Painel (dashboard.py, JS de #finding): sobra do último mês com renda,
+ * "Dívidas atrasadas quitadas." quando todas as metas "Quitar…" estão concluídas e a primeira meta
+ * em aberto com alvo, na ordem do arquivo.
+ */
+fun Dados.fraseDoMes(): String? {
+    val ultimo = mesesComRenda().lastOrNull() ?: return null
+    val sobra = ultimo.renda - ultimo.consumo
+    val nome = NOMES_MES_LONGO[ultimo.mes.substring(5, 7).toInt() - 1]
+    val sb = StringBuilder()
+    sb.append(nome).append(if (mesParcial(ultimo.mes)) " até agora: " else ": ")
+    sb.append(if (sobra >= 0) "sobraram " else "faltaram ").append(brl0(kotlin.math.abs(sobra)))
+    sb.append(" (renda ").append(brl0(ultimo.renda)).append(" − consumo ").append(brl0(ultimo.consumo)).append(").")
+    val quitar = metas.filter { it.nome.startsWith("Quitar") }
+    if (quitar.isNotEmpty() && quitar.all { it.concluidaPeloStatus() }) sb.append(" Dívidas atrasadas quitadas.")
+    metas.firstOrNull { !it.concluidaPeloStatus() && (it.alvo ?: 0.0) > 0 }?.let { sb.append(" Próxima meta: ").append(it.nome).append('.') }
+    return sb.toString()
+}
+
+/** Nota sob o gráfico renda × consumo. Painel (dashboard.py, JS de #evolucao). */
+fun notaGrafico(ultimoParcial: Boolean): String =
+    "Linha verde/vermelha = sobra do mês. " + (if (ultimoParcial) "* mês em andamento. " else "") +
+        "Julho fica fora: só há compras do cartão."
 
 /** O Orçamento.md tem dois tetos: até março/2027 e a partir de abril/2027. */
 fun faseTeto(mes: String): Int = if (mes < "2027-04") 0 else 1

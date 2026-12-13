@@ -33,6 +33,28 @@ class DadosTest {
 
     @Test fun detalhe_da_caixa_conta_so_saldos_positivos() {
         assertEquals("2 contas com saldo · valores com ~ são estimativa", dados.detalheCaixa())
+        val comZeroENegativo = dados.copy(
+            saldos = dados.saldos + listOf(Saldo("Zerada", 0.0), Saldo("Negativa", -10.0)),
+        )
+        assertEquals("2 contas com saldo · valores com ~ são estimativa", comZeroENegativo.detalheCaixa())
+        val semPositivas = dados.copy(saldos = listOf(Saldo("Zerada", 0.0), Saldo("Sem valor")))
+        assertEquals("Soma dos saldos do Home.md (os com ~ são estimativa)", semPositivas.detalheCaixa())
+    }
+
+    @Test fun frase_do_mes_igual_ao_painel() {
+        assertEquals(
+            "Dezembro até agora: sobraram R\$ 3.000 (renda R\$ 4.000 − consumo R\$ 1.000). " +
+                "Dívidas atrasadas quitadas. Próxima meta: Reserva R\$ 1.000.",
+            dados.fraseDoMes()?.replace('\u00A0', ' '),
+        )
+    }
+
+    @Test fun nota_do_grafico() {
+        assertEquals(
+            "Linha verde/vermelha = sobra do mês. * mês em andamento. Julho fica fora: só há compras do cartão.",
+            notaGrafico(true),
+        )
+        assertEquals("Linha verde/vermelha = sobra do mês. Julho fica fora: só há compras do cartão.", notaGrafico(false))
     }
 
     @Test fun resumo_das_tarefas() {
