@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-13 — Planos (#8), parte 2: tela
+- Feito: aba Planos no item Mais: passos (✓ feito, ● agora, ○ depois), números do plano, gráfico de reserva e carteira em Canvas com a linha tracejada do 1º marco, "E se a gente cortar mais?" e carteira ARCA. Teste de UI com hoje = dez/2026.
+- Estado: CI e conferência no emulador pendentes. Depende do PR da parte 1.
+- Próximo: conferir no emulador contra a aba Planos do painel; depois #9 (Futuro).
+
 ## 2026-12-13 — Planos (#8), parte 1: contas
 - Feito: campos plano e arca no Dados; Planos.kt porta o JS "nosso plano" do painel (simCarteira, quando, reservaEm, passos, números, gráfico, cortes, ARCA, anos), com o mês de hoje como parâmetro. PlanosTest com valores tirados do próprio JS rodado em node sobre o fixture. O fixture tinha a reserva real do plano: trocado por um plano inventado completo (nas duas cópias).
 - Estado: a tela vem na parte 2, em outro PR (limite de 400 linhas).
