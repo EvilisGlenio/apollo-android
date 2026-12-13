@@ -33,7 +33,7 @@
         "o gráfico mostra os últimos 6 meses com renda e a sobra de cada um"
       ],
       "issue": 3,
-      "passes": false
+      "passes": true
     },
     {
       "id": "orcamento",

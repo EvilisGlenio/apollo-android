@@ -16,14 +16,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.evilis.apollo.data.Dados
 import com.evilis.apollo.data.brl
-import com.evilis.apollo.data.brl0
 import com.evilis.apollo.data.caixa
+import com.evilis.apollo.data.detalheCaixa
+import com.evilis.apollo.data.fraseDoMes
 import com.evilis.apollo.data.kpiDivida
 import com.evilis.apollo.data.mesParcial
 import com.evilis.apollo.data.mesesComRenda
-import com.evilis.apollo.data.metaAtual
 import com.evilis.apollo.data.nomeMes
-import com.evilis.apollo.data.nomeMesLongo
+import com.evilis.apollo.data.notaGrafico
+import com.evilis.apollo.data.resumoTarefas
 import com.evilis.apollo.ui.theme.Bom
 import com.evilis.apollo.ui.theme.Ruim
 
@@ -37,24 +38,11 @@ fun VisaoScreen(dados: Dados, padding: PaddingValues) {
         contentPadding = padding,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (ultimo != null) {
-            item {
-                val sobra = ultimo.renda - ultimo.consumo
-                val parcial = dados.mesParcial(ultimo.mes)
-                val prox = dados.metaAtual()
-                Cartao {
-                    Text(
-                        nomeMesLongo(ultimo.mes) + (if (parcial) " até agora: " else ": ") +
-                            (if (sobra >= 0) "sobraram " else "faltaram ") + brl0(kotlin.math.abs(sobra)) +
-                            " (renda ${brl0(ultimo.renda)} − consumo ${brl0(ultimo.consumo)})." +
-                            (prox?.let { " Próxima meta: ${it.nome}." } ?: ""),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
+        dados.fraseDoMes()?.let { frase ->
+            item { Cartao { Text(frase, style = MaterialTheme.typography.bodyMedium) } }
         }
         item {
-            Kpi("Dinheiro nas contas", brl(dados.caixa()), "Soma dos saldos do Home.md (os com ~ são estimativa)")
+            Kpi("Dinheiro nas contas", brl(dados.caixa()), dados.detalheCaixa())
         }
         if (ultimo != null) {
             val sufixo = " · " + nomeMes(ultimo.mes) + if (dados.mesParcial(ultimo.mes)) " (parcial)" else ""
@@ -67,7 +55,7 @@ fun VisaoScreen(dados: Dados, padding: PaddingValues) {
                     )
                     Kpi(
                         "Consumo$sufixo", brl(ultimo.consumo),
-                        "Sobra: ${brl(ultimo.renda - ultimo.consumo)}",
+                        "Sobra no mês: ${brl(ultimo.renda - ultimo.consumo)}",
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -81,7 +69,12 @@ fun VisaoScreen(dados: Dados, padding: PaddingValues) {
             item {
                 Cartao {
                     TituloCartao("Renda × consumo por mês", "Consumo = despesas − estornos. Fatura, transferências e aplicações ficam fora.")
-                    GraficoRendaConsumo(meses.takeLast(6)) { dados.mesParcial(it) }
+                    GraficoRendaConsumo(meses) { dados.mesParcial(it) }
+                    Text(
+                        notaGrafico(ultimo != null && dados.mesParcial(ultimo.mes)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }
@@ -115,10 +108,10 @@ fun VisaoScreen(dados: Dados, padding: PaddingValues) {
             }
         }
         val pendentes = dados.tarefas.filterNot { it.feita }
-        if (pendentes.isNotEmpty()) {
+        if (dados.tarefas.isNotEmpty()) {
             item {
                 Cartao {
-                    TituloCartao("Próximas tarefas")
+                    TituloCartao("Próximas tarefas", dados.resumoTarefas())
                     pendentes.forEach { Text("○  " + it.texto, style = MaterialTheme.typography.bodyMedium) }
                 }
             }

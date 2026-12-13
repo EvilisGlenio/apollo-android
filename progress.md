@@ -5,6 +5,11 @@
 - Estado: conferido no emulador em dez/26 contra o painel: mês, nota do total, 20 categorias com gasto/teto e vermelho, zerados e "Para onde vai o dinheiro" batem. Segundo teto (abr/2027) coberto em teste. orcamento passes:true. Chip dos zerados foi para a linha de baixo (quebrava em duas linhas ao lado do botão).
 - Próximo: #5 (Metas).
 
+## 2026-12-13 — Visão geral (#3)
+- Feito: painel web gerado do mesmo dados.json (9dca463) e comparado com o app no emulador: frase do mês, dinheiro nas contas, renda, consumo, sobra e meta de agora batem; saldos e a receber também. Legendas alinhadas ao painel: "N contas com saldo", "N pendentes · M feitas" nas tarefas e a nota do gráfico (sobra do mês, * mês em andamento), com testes no DadosTest.
+- Estado: build desta branch conferida no emulador: frase, legendas, gráfico ago/26 a dez/26* com sobra colorida e nota, tarefas, tema claro e escuro (modo escuro do sistema). visao-geral passes:true. Ressalva: no escuro o verde/vermelho da sobra tem contraste ~3,9:1 (já era assim).
+- Próximo: #4 (Orçamento). Depois, clarear Bom/Ruim no tema escuro.
+
 ## 2026-12-12 (noite) — dados-github no emulador
 - Feito: #1 fechada (dados.json na main do vault, 9dca463). App rodado no emulador Medium Phone API 37 com token real: "Conecte o Apollo" sem token; Visão geral com "Lançamentos até 10/12/2026"; segunda atualização mostra "Nada mudou"; em modo avião abre a cópia salva. O aviso offline mostrava o erro cru do Android em inglês; agora `mensagemDeErro` (data/Erros.kt) traduz para "Sem internet." etc., com ErrosTest.
 - Estado: dados-github ainda passes:false: falta ver no emulador a frase nova em modo avião ("Sem internet. Mostrando a última cópia salva.") e 401/403/404 na tela (testar token errado apaga o token salvo, então fica para o Evilis).
