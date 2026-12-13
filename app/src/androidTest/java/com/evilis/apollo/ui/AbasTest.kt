@@ -43,7 +43,7 @@ class AbasTest {
             .any { normalizar(it.text) == esperado }
     }
 
-    private fun normalizar(s: String) = s.replace(' ', ' ').replace(' ', ' ')
+    private fun normalizar(s: String) = s.replace('\u00A0', ' ').replace('\u202F', ' ')
 
     /** Rola a lista até o texto e confere que ele aparece. */
     private fun ver(esperado: String) {
