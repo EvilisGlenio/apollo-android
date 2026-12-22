@@ -17,6 +17,10 @@ class ExemploTest {
         assertEquals(100.0, dados.fatiasArca().sumOf { it.pct }, 0.001)
     }
 
+    @Test fun exemplo_igual_ao_da_documentacao() {
+        assertEquals(File("../docs/dados-demo.json").readText(), File("src/main/assets/dados-demo.json").readText())
+    }
+
     @Test fun totais_de_dezembro_batem_com_os_lancamentos() {
         val dez = dados.resumo.last()
         val renda = dados.lancamentos.filter { it.tipo == "receita" }.sumOf { it.valor }

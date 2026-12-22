@@ -32,11 +32,14 @@
  "dividas": [
   {"dívida": "Empréstimo de exemplo", "vencida em": "2025-03-10", "à vista": "R$ 1.500,00 (de R$ 2.200)", "metas": "Quitar empréstimo"}
  ],
- "plano": {"reserva": 7500.0, "inicio": "2027-10", "carteira0": 500.0, "aporte": 400.0, "aporte_desde": "2027-11", "decimo": 2000.0, "rend": 0.7,
-  "reserva_meses": [{"mes": "2026-12", "valor": 1800.0}, {"mes": "2027-02", "valor": 2500.0}, {"mes": "2027-05", "valor": 4900.0}, {"mes": "2027-09", "valor": 7500.0}],
-  "marcos": [{"nome": "Primeiros R$ 10 mil investidos", "valor": 10000.0}, {"nome": "R$ 25 mil investidos", "valor": 25000.0}]},
- "arca": [{"grupo": "A: Ações", "%": "25%", "em R$ 10 mil": "2.500"}, {"grupo": "R: Fundos imobiliários", "%": "25%", "em R$ 10 mil": "2.500"}, {"grupo": "C: Caixa", "%": "40%", "em R$ 10 mil": "4.000"}, {"grupo": "A: Internacional", "%": "10%", "em R$ 10 mil": "1.000"}],
  "futuro": {"perfil": {"idade": 32.0, "apos": 62.0, "renda": 4000.0, "outras": 1500.0, "aporte": 700.0, "extra": 2000.0, "patrimonio": 8000.0, "rend": 4.0, "ate": 90.0}, "projetos": [{"nome": "Reforma da cozinha", "tipo": "casa", "prioridade": "essencial", "data": "2028-06", "valor": 9000.0, "ativo": true}, {"nome": "Viagem à praia", "tipo": "viagem", "prioridade": "desejo", "data": "2029-01", "valor": 6000.0, "ativo": true, "vezes": 3, "cada": 4}, {"nome": "Carro novo", "tipo": "veiculo", "prioridade": "sonho", "data": "2033-03", "valor": 70000.0, "ativo": true}]},
+ "plano": {"reserva": 7500.0, "inicio": "2027-08", "carteira0": 2000.0, "aporte": 700.0, "aporte_desde": "2027-09", "decimo": 2000.0, "rend": 0.7, "reserva_meses": [{"mes": "2026-12", "valor": 1800.0}, {"mes": "2027-02", "valor": 2500.0}, {"mes": "2027-04", "valor": 4500.0}, {"mes": "2027-07", "valor": 7500.0}], "marcos": [{"nome": "Primeiros R$ 10 mil investidos", "valor": 10000.0}, {"nome": "R$ 30 mil investidos", "valor": 30000.0}, {"nome": "R$ 100 mil investidos", "valor": 100000.0}]},
+ "arca": [
+  {"grupo": "A: Ações", "%": "30%", "em R$ 10 mil": "3.000"},
+  {"grupo": "R: Fundos imobiliários", "%": "20%", "em R$ 10 mil": "2.000"},
+  {"grupo": "C: Caixa", "%": "35%", "em R$ 10 mil": "3.500"},
+  {"grupo": "A: Ativos no exterior", "%": "15%", "em R$ 10 mil": "1.500"}
+ ],
  "planejados": [
   {"Prioridade": "P1", "Área": "Casa", "Item": "Consertar o chuveiro", "Valor (R$)": "90–150", "Observação": "comprar a resistência antes", "Status": "feito"},
   {"Prioridade": "P1", "Área": "Carro", "Item": "Troca de óleo", "Valor (R$)": "220", "Observação": "vence em janeiro", "Status": "a fazer"},

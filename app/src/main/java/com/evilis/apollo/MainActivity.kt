@@ -200,8 +200,8 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
             val conteudo = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp)
             val dados = estado.dados
             Column(Modifier.fillMaxSize()) {
-                val aviso = if (estado.exemplo) "Dados de exemplo: nomes e valores inventados." else estado.mensagem
-                aviso?.let {
+                val aviso = if (estado.exemplo) "Dados de exemplo: nomes e valores inventados." else null
+                listOfNotNull(aviso, estado.mensagem).forEach {
                     Text(
                         it,
                         Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
@@ -210,7 +210,7 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
                     )
                 }
                 when {
-                    dados != null -> estadoAbas.SaveableStateProvider(aba.name) {
+                    dados != null -> estadoAbas.SaveableStateProvider("${aba.name}-${estado.exemplo}") {
                         when (aba) {
                             Aba.Visao -> VisaoScreen(dados, conteudo)
                             Aba.Orcamento -> OrcamentoScreen(dados, conteudo)
