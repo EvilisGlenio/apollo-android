@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-22 — APK instalável com dados de exemplo
+- Feito: botão "Ver com dados de exemplo" na tela "Conecte o Apollo", que abre o assets/dados-demo.json (inventado) sem token e sem passar pelo cache; aviso fixo na tela; salvar as configurações sai do exemplo. O release fechava ao abrir (IllegalAccessError) por causa do packageScope do R8: linha removida do app/build.gradle.kts. ExemploTest de unidade e de UI.
+- Estado: APK release assinado (0.1) testado num emulador limpo com Android 17: 7 abas em retrato, paisagem e modo avião, sem token e com token falso; 44 testes de unidade e 10 de UI passando. Não testado: celular físico, Android mais antigo, token válido no release. A chave de assinatura fica só no PC do Evilis.
+- Próximo: detalhes visuais vistos e não corrigidos: "1 categorias", data do topo quebrando em duas linhas, cartões Renda e Consumo com alturas diferentes.
+
 ## 2026-12-22 — README novo (#26)
 - Feito: README reescrito com capa, prints das telas, diagrama de como funciona, como experimentar com dados fictícios e como configurar. Os prints saíram do emulador (API 37), da main eb761a6, num pacote separado (.demo) com o docs/dados-demo.json; o app com token não foi tocado. As molduras e a capa foram montadas por cima dos prints.
 - Estado: só documentação e imagens, nenhum código mudou. A tela Planos ficou sem print (plano e arca entraram no dados-demo.json depois). O bash init.sh não roda na nuvem (foojay bloqueado): quem compila é o CI. Detalhes visuais vistos e não corrigidos: "Mostrar 1 categorias" e "1 feitas"; o subtítulo do topo quebra e deixa a hora sozinha; a nota do gráfico cita julho mesmo sem julho nos dados.

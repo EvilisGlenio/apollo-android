@@ -10,6 +10,7 @@ import com.evilis.apollo.data.carregarConfigGithub
 import com.evilis.apollo.data.mensagemDeErro
 import com.evilis.apollo.data.salvarConfigGithub
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,6 +22,8 @@ data class EstadoApollo(
     val dados: Dados? = null,
     val carregando: Boolean = false,
     val mensagem: String? = null,
+    /** Mostrando os dados inventados do APK, não os do vault. */
+    val exemplo: Boolean = false,
 )
 
 class ApolloViewModel(app: Application) : AndroidViewModel(app) {
@@ -36,8 +39,23 @@ class ApolloViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun abrirExemplo() {
+        if (_estado.value.carregando) return
+        viewModelScope.launch {
+            _estado.update { it.copy(carregando = true, mensagem = null) }
+            try {
+                val dados = repo.carregarExemplo()
+                delay(300) // o "puxar para atualizar" só recolhe se a tela chegar a ver carregando = true
+                _estado.update { it.copy(dados = dados, exemplo = true) }
+            } finally {
+                _estado.update { it.copy(carregando = false) }
+            }
+        }
+    }
+
     fun atualizar() {
         if (_estado.value.carregando) return
+        if (_estado.value.exemplo) return abrirExemplo()
         viewModelScope.launch {
             _estado.update { it.copy(carregando = true, mensagem = null) }
             try {
@@ -64,6 +82,7 @@ class ApolloViewModel(app: Application) : AndroidViewModel(app) {
         try {
             val anterior = _estado.value.config
             salvarConfigGithub(getApplication(), nova)
+            if (_estado.value.exemplo) _estado.update { it.copy(dados = null, exemplo = false) }
             if (anterior.repositorio != nova.repositorio || anterior.branch != nova.branch) {
                 repo.limparCache()
                 _estado.update { it.copy(dados = null) }
