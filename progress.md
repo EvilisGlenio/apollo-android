@@ -1,5 +1,10 @@
 # Progresso (passagem de turno, a mais recente no topo)
 
+## 2026-12-22 — README novo (#26)
+- Feito: README reescrito com capa, prints das telas, diagrama de como funciona, como experimentar com dados fictícios e como configurar. Os prints saíram do emulador (API 37), da main eb761a6, num pacote separado (.demo) com o docs/dados-demo.json; o app com token não foi tocado. As molduras e a capa foram montadas por cima dos prints.
+- Estado: só documentação e imagens, nenhum código mudou. A tela Planos ficou sem print: o dados-demo.json não traz plano nem arca. Detalhes visuais vistos e não corrigidos: "Mostrar 1 categorias" e "1 feitas"; o subtítulo do topo quebra e deixa a hora sozinha; a nota do gráfico cita julho mesmo sem julho nos dados.
+- Próximo: seção "Baixar e instalar" quando houver APK publicado.
+
 ## 2026-12-13 — Ícone (#11)
 - Feito: ícone adaptativo próprio no lugar do robô do template: fundo azul da marca (#1240E0) e, em branco, o sol (Apolo) com três barras subindo. Tudo dentro da zona segura de 66dp. O mesmo desenho serve de ícone monocromático (ícones tematizados do Android 13+). Nome no launcher continua "Apollo".
 - Estado: PR 24. Conferido no emulador (API 37, máscara redonda): claro e escuro sem corte nem borrão, nome "Apollo" inteiro; tematizado ("Minimal", só na tela inicial) legível, desenho menor. O desenho estava ~1dp à esquerda do centro: deslocado 1dp para a direita. icone passes:true. Com isso a v2 (#8–#11) está completa.
