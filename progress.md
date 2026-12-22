@@ -2,7 +2,7 @@
 
 ## 2026-12-22 — APK instalável com dados de exemplo
 - Feito: botão "Ver com dados de exemplo" na tela "Conecte o Apollo", que abre o assets/dados-demo.json (inventado) sem token e sem passar pelo cache; aviso fixo na tela; salvar as configurações sai do exemplo. O release fechava ao abrir (IllegalAccessError) por causa do packageScope do R8: linha removida do app/build.gradle.kts. ExemploTest de unidade e de UI.
-- Estado: APK release assinado (0.1) testado num emulador limpo com Android 17: 7 abas em retrato, paisagem e modo avião, sem token e com token falso; 43 testes de unidade e 10 de UI passando. Não testado: celular físico, Android mais antigo, token válido no release. A chave de assinatura fica só no PC do Evilis.
+- Estado: APK release assinado (0.1) testado num emulador limpo com Android 17: 7 abas em retrato, paisagem e modo avião, sem token e com token falso; 44 testes de unidade e 10 de UI passando. Não testado: celular físico, Android mais antigo, token válido no release. A chave de assinatura fica só no PC do Evilis.
 - Próximo: detalhes visuais vistos e não corrigidos: "1 categorias", data do topo quebrando em duas linhas, cartões Renda e Consumo com alturas diferentes.
 
 ## 2026-12-22 — README novo (#26)
