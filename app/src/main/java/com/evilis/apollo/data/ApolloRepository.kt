@@ -9,7 +9,7 @@ import java.io.File
  * Guarda a última cópia do dados.json no aparelho (fora do backup) para o app
  * abrir sem internet, e só baixa de novo quando o arquivo mudou no GitHub.
  */
-class ApolloRepository(context: Context) {
+class ApolloRepository(private val context: Context) {
     private val pasta = context.noBackupFilesDir
     private val cache = File(pasta, "dados.json")
     private val arquivoEtag = File(pasta, "dados.etag")
@@ -21,6 +21,11 @@ class ApolloRepository(context: Context) {
         } catch (_: Exception) {
             null
         }
+    }
+
+    /** Dados inventados que vêm no APK, para ver o app sem token. Não passam pelo cache. */
+    suspend fun carregarExemplo(): Dados = withContext(Dispatchers.IO) {
+        Dados.ler(context.assets.open("dados-demo.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
     }
 
     /** Retorna os dados novos, ou null quando nada mudou desde a última vez. */

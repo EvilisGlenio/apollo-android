@@ -200,7 +200,8 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
             val conteudo = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp)
             val dados = estado.dados
             Column(Modifier.fillMaxSize()) {
-                estado.mensagem?.let {
+                val aviso = if (estado.exemplo) "Dados de exemplo: nomes e valores inventados." else estado.mensagem
+                aviso?.let {
                     Text(
                         it,
                         Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
@@ -220,7 +221,7 @@ fun TelaApollo(escuro: Boolean, onAlternarTema: () -> Unit, vm: ApolloViewModel 
                             Aba.Planejados -> PlanejadosScreen(dados, conteudo)
                         }
                     }
-                    estado.config.token.isBlank() -> Conectar { mostrarConfiguracoes = true }
+                    estado.config.token.isBlank() -> Conectar(onAbrir = { mostrarConfiguracoes = true }, onExemplo = { vm.abrirExemplo() })
                     estado.carregando -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text("Baixando os dados do Apollo...", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -251,13 +252,15 @@ private fun subtitulo(dados: Dados?): String = when {
 }
 
 @Composable
-private fun Conectar(onAbrir: () -> Unit) {
+private fun Conectar(onAbrir: () -> Unit, onExemplo: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.primaryContainer) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Conecte o Apollo", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text("Adicione um token de leitura do GitHub com acesso ao repositório do Apollo.")
                 TextButton(onClick = onAbrir) { Text("Abrir configurações") }
+                Text("Quer só conhecer o app? Veja as telas com dados inventados, sem token.")
+                TextButton(onClick = onExemplo) { Text("Ver com dados de exemplo") }
             }
         }
     }

@@ -1,0 +1,64 @@
+{
+ "versao": 1,
+ "gerado": "19/12/2026 20:00",
+ "ultimo_lancamento": "2026-12-19",
+ "conferencia": "extratos de exemplo em 19/12",
+ "resumo": [
+  {"mes": "2026-08", "renda": 4100.0, "consumo": 3004.9, "cat": {"aluguel": 900.0, "mercado": 720.0, "energia": 155.0, "internet": 99.9, "delivery": 410.0, "farmácia": 130.0, "transporte": 240.0, "lazer": 350.0}, "n": 41},
+  {"mes": "2026-09", "renda": 4200.0, "consumo": 4392.9, "cat": {"aluguel": 900.0, "mercado": 690.0, "energia": 148.0, "internet": 99.9, "delivery": 520.0, "farmácia": 85.0, "transporte": 260.0, "lazer": 1690.0}, "n": 46},
+  {"mes": "2026-10", "renda": 4350.0, "consumo": 2695.9, "cat": {"aluguel": 900.0, "mercado": 655.0, "energia": 151.0, "internet": 99.9, "delivery": 330.0, "farmácia": 60.0, "transporte": 220.0, "lazer": 280.0}, "n": 38},
+  {"mes": "2026-11", "renda": 4600.0, "consumo": 2513.9, "cat": {"aluguel": 900.0, "mercado": 610.0, "energia": 139.0, "internet": 99.9, "delivery": 240.0, "farmácia": 95.0, "transporte": 210.0, "lazer": 220.0}, "n": 36},
+  {"mes": "2026-12", "renda": 4850.0, "consumo": 1972.3, "cat": {"aluguel": 900.0, "mercado": 495.5, "energia": 142.3, "delivery": 106.1, "internet": 99.9, "farmácia": 44.5, "lazer": 64.0, "transporte": 120.0}, "n": 15}
+ ],
+ "tetos": {"aluguel": [900.0, 900.0], "mercado": [650.0, 650.0], "energia": [160.0, 160.0], "internet": [100.0, 100.0], "delivery": [100.0, 100.0], "farmácia": [80.0, 80.0], "transporte": [250.0, 250.0], "lazer": [150.0, 150.0], "presentes": [120.0, 60.0]},
+ "saldos": [
+  {"conta": "Banco Azul", "saldo": 2480.55, "texto": "R$ 2.480,55", "obs": "conta do dia a dia"},
+  {"conta": "Caixinha", "saldo": 1800.0, "texto": "R$ 1.800,00", "obs": "reserva de emergência"},
+  {"conta": "Carteira", "saldo": 85.0, "texto": "~R$ 85,00", "obs": ""}
+ ],
+ "tarefas": [
+  {"feita": true, "texto": "Conferir extrato"},
+  {"feita": false, "texto": "Pagar a conta de luz de janeiro"},
+  {"feita": false, "texto": "Rever o teto de delivery"}
+ ],
+ "receber": ["R$ 150: amigo de exemplo"],
+ "metas": [
+  {"nome": "Quitar empréstimo", "status": "concluído", "alvo": 1500.0, "atual": 1500.0, "prazo": "", "concluido": "2026-10-14", "ordem": 1.0},
+  {"nome": "Reserva R$ 1.000", "status": "concluído", "alvo": 1000.0, "atual": 1000.0, "prazo": "", "concluido": "2026-11-20", "ordem": 2.0},
+  {"nome": "Reserva de 1 mês", "status": "em andamento", "alvo": 2500.0, "atual": 1800.0, "prazo": "2027-02", "concluido": "", "ordem": 3.0},
+  {"nome": "Notebook novo", "status": "", "alvo": 3600.0, "atual": 400.0, "prazo": "2027-09", "concluido": "", "ordem": 4.0},
+  {"nome": "Viagem de férias", "status": "", "alvo": 5000.0, "atual": 250.0, "prazo": "2027-12", "concluido": "", "ordem": 5.0}
+ ],
+ "dividas": [
+  {"dívida": "Empréstimo de exemplo", "vencida em": "2025-03-10", "à vista": "R$ 1.500,00 (de R$ 2.200)", "metas": "Quitar empréstimo"}
+ ],
+ "plano": {"reserva": 7500.0, "inicio": "2027-10", "carteira0": 500.0, "aporte": 400.0, "aporte_desde": "2027-11", "decimo": 2000.0, "rend": 0.7,
+  "reserva_meses": [{"mes": "2026-12", "valor": 1800.0}, {"mes": "2027-02", "valor": 2500.0}, {"mes": "2027-05", "valor": 4900.0}, {"mes": "2027-09", "valor": 7500.0}],
+  "marcos": [{"nome": "Primeiros R$ 10 mil investidos", "valor": 10000.0}, {"nome": "R$ 25 mil investidos", "valor": 25000.0}]},
+ "arca": [{"grupo": "A: Ações", "%": "25%", "em R$ 10 mil": "2.500"}, {"grupo": "R: Fundos imobiliários", "%": "25%", "em R$ 10 mil": "2.500"}, {"grupo": "C: Caixa", "%": "40%", "em R$ 10 mil": "4.000"}, {"grupo": "A: Internacional", "%": "10%", "em R$ 10 mil": "1.000"}],
+ "futuro": {"perfil": {"idade": 32.0, "apos": 62.0, "renda": 4000.0, "outras": 1500.0, "aporte": 700.0, "extra": 2000.0, "patrimonio": 8000.0, "rend": 4.0, "ate": 90.0}, "projetos": [{"nome": "Reforma da cozinha", "tipo": "casa", "prioridade": "essencial", "data": "2028-06", "valor": 9000.0, "ativo": true}, {"nome": "Viagem à praia", "tipo": "viagem", "prioridade": "desejo", "data": "2029-01", "valor": 6000.0, "ativo": true, "vezes": 3, "cada": 4}, {"nome": "Carro novo", "tipo": "veiculo", "prioridade": "sonho", "data": "2033-03", "valor": 70000.0, "ativo": true}]},
+ "planejados": [
+  {"Prioridade": "P1", "Área": "Casa", "Item": "Consertar o chuveiro", "Valor (R$)": "90–150", "Observação": "comprar a resistência antes", "Status": "feito"},
+  {"Prioridade": "P1", "Área": "Carro", "Item": "Troca de óleo", "Valor (R$)": "220", "Observação": "vence em janeiro", "Status": "a fazer"},
+  {"Prioridade": "P2", "Área": "Casa", "Item": "Cortina da sala", "Valor (R$)": "180–260", "Observação": "medir a janela", "Status": ""},
+  {"Prioridade": "P2", "Área": "Escritório", "Item": "Cadeira ergonômica", "Valor (R$)": "600–900", "Observação": "esperar promoção", "Status": ""},
+  {"Prioridade": "P3", "Área": "Lazer", "Item": "~~Churrasqueira nova~~", "Valor (R$)": "400", "Observação": "", "Status": "cancelado"}
+ ],
+ "lanc": [
+  ["2026-12-01", "Banco Azul", 4200.0, "receita", "salário", "Salário de exemplo"],
+  ["2026-12-02", "Banco Azul", -900.0, "despesa", "aluguel", "Aluguel"],
+  ["2026-12-03", "Cartão Verde", -186.4, "despesa", "mercado", "Supermercado Bom Dia"],
+  ["2026-12-05", "Banco Azul", -142.3, "despesa", "energia", "Conta de luz"],
+  ["2026-12-06", "Cartão Verde", -58.9, "despesa", "delivery", "Pizzaria da Esquina"],
+  ["2026-12-08", "Banco Azul", -99.9, "despesa", "internet", "Internet fibra"],
+  ["2026-12-09", "Cartão Verde", -74.5, "despesa", "farmácia", "Farmácia Central"],
+  ["2026-12-11", "Cartão Verde", -212.75, "despesa", "mercado", "Atacado do Bairro"],
+  ["2026-12-12", "Banco Azul", 650.0, "receita", "freela", "Site para cliente"],
+  ["2026-12-13", "Cartão Verde", -64.0, "despesa", "lazer", "Cinema"],
+  ["2026-12-15", "Banco Azul", -300.0, "aplicação", "reserva", "Reserva de emergência"],
+  ["2026-12-16", "Cartão Verde", -47.2, "despesa", "delivery", "Hamburgueria"],
+  ["2026-12-17", "Cartão Verde", 30.0, "estorno", "farmácia", "Estorno farmácia"],
+  ["2026-12-18", "Cartão Verde", -120.0, "despesa", "transporte", "Combustível"],
+  ["2026-12-19", "Cartão Verde", -96.35, "despesa", "mercado", "Hortifruti"]
+ ]
+}
