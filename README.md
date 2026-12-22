@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Android-8.0%2B-34A853?logo=android&logoColor=white" alt="Android 8.0 ou mais novo">
 </p>
 
-O **Apollo** é um app Android que mostra as finanças da casa no celular: quanto tem nas contas, para onde o dinheiro foi, quanto falta para cada meta e se a aposentadoria fecha. É **só leitura** e **abre sem internet**. O mesmo conteúdo existe num painel web, e as contas dos dois batem.
+O **Apollo** é um app Android que mostra as finanças da casa no celular: quanto tem nas contas, para onde o dinheiro foi, quanto falta para cada meta e se a aposentadoria fecha. É **só leitura** e, depois da primeira atualização, **abre sem internet**. O app repete as contas de um painel web que já existia.
 
 > Todas as imagens desta página usam [dados fictícios](docs/dados-demo.json).
 
@@ -18,7 +18,7 @@ O **Apollo** é um app Android que mostra as finanças da casa no celular: quant
 | Visão geral | Orçamento | Metas |
 |:---:|:---:|:---:|
 | <img src="docs/img/visao.png" alt="Tela Visão geral" width="250"> | <img src="docs/img/orcamento.png" alt="Tela Orçamento" width="250"> | <img src="docs/img/metas.png" alt="Tela Metas" width="250"> |
-| Resumo do mês, dinheiro nas contas, renda, consumo e a meta de agora | Gasto e teto de cada categoria, com o que estourou em vermelho | Quanto falta, o prazo e o ritmo por mês para chegar lá |
+| Resumo do mês, dinheiro nas contas, renda, consumo e a meta de agora | Quanto já foi gasto e quanto resta do teto de cada categoria | Quanto falta, o prazo e o ritmo por mês para chegar lá |
 
 | Lançamentos | Futuro | Gastos planejados |
 |:---:|:---:|:---:|
@@ -56,7 +56,7 @@ flowchart LR
 
 ## Experimentar com dados fictícios
 
-Você precisa do Android Studio e de um emulador ou aparelho com Android 8.0 ou mais novo. Os comandos são para um terminal bash.
+Você precisa do Android Studio, do `adb` no PATH e de um emulador ou aparelho com Android 8.0 ou mais novo. Depois do clone, abra a pasta uma vez no Android Studio, para ele configurar o SDK. Os comandos são para um terminal bash; no Git Bash do Windows, rode antes `export MSYS_NO_PATHCONV=1`.
 
 ```bash
 git clone https://github.com/EvilisGlenio/apollo-android.git
@@ -64,15 +64,15 @@ cd apollo-android
 ./gradlew installDebug
 
 adb push docs/dados-demo.json /data/local/tmp/dados.json
-adb shell "run-as com.evilis.apollo sh -c 'mkdir -p no_backup && cp /data/local/tmp/dados.json no_backup/dados.json'"
+adb shell "run-as com.evilis.apollo sh -c 'mkdir -p no_backup && cp /data/local/tmp/dados.json no_backup/dados.json && rm -f no_backup/dados.etag'"
 ```
 
-Feche o app, se estiver aberto, e abra de novo. Ele mostra os dados fictícios sem token e sem internet. Se o app já tiver dados seus, esse passo substitui a cópia do aparelho.
+Feche o app, se estiver aberto, e abra de novo. Ele mostra os dados fictícios sem token e sem internet. Se você já salvou um token, o app baixa os seus dados de novo ao abrir com internet.
 
 ## Usar com os seus dados
 
 1. No GitHub, crie um **fine-grained personal access token** com acesso só ao repositório que tem o `dados.json` e permissão **Contents: Read-only**.
-2. No app, abra **Configurações do GitHub** no menu ☰, confira o repositório e a branch e cole o token.
+2. No app, abra **Configurações do GitHub** no menu ☰, troque o repositório pelo seu (`dono/repositório`), confira a branch e cole o token.
 3. Toque em **Salvar e atualizar**. Depois, puxe a tela para baixo sempre que quiser atualizar.
 
 O `dados.json` fica na raiz do repositório e segue o formato de [`Dados.kt`](app/src/main/java/com/evilis/apollo/data/Dados.kt). O [arquivo de exemplo](docs/dados-demo.json) serve de ponto de partida.

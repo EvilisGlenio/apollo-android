@@ -2,7 +2,7 @@
 
 ## 2026-12-22 — README novo (#26)
 - Feito: README reescrito com capa, prints das telas, diagrama de como funciona, como experimentar com dados fictícios e como configurar. Os prints saíram do emulador (API 37), da main eb761a6, num pacote separado (.demo) com o docs/dados-demo.json; o app com token não foi tocado. As molduras e a capa foram montadas por cima dos prints.
-- Estado: só documentação e imagens, nenhum código mudou. A tela Planos ficou sem print: o dados-demo.json não traz plano nem arca. Detalhes visuais vistos e não corrigidos: "Mostrar 1 categorias" e "1 feitas"; o subtítulo do topo quebra e deixa a hora sozinha; a nota do gráfico cita julho mesmo sem julho nos dados.
+- Estado: só documentação e imagens, nenhum código mudou. A tela Planos ficou sem print (plano e arca entraram no dados-demo.json depois). O bash init.sh não roda na nuvem (foojay bloqueado): quem compila é o CI. Detalhes visuais vistos e não corrigidos: "Mostrar 1 categorias" e "1 feitas"; o subtítulo do topo quebra e deixa a hora sozinha; a nota do gráfico cita julho mesmo sem julho nos dados.
 - Próximo: seção "Baixar e instalar" quando houver APK publicado.
 
 ## 2026-12-13 — Ícone (#11)
